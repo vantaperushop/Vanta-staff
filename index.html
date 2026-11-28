@@ -4,1047 +4,114 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>VANTA Staff</title>
-<style>
-:root{--bg:#f5f5f4;--card:#fff;--ink:#111;--mut:#777;--line:#e6e6e4;--ok:#1f9d55;--warn:#e8840c;--bad:#d64545;--navh:62px;--navpad:0px;--nb:max(var(--navpad),env(safe-area-inset-bottom,0px))}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,Roboto,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
-header{position:sticky;top:0;z-index:20;background:var(--bg);padding:24px 16px 14px;display:flex;align-items:center;justify-content:space-between}
-header h1{font-size:20px;letter-spacing:4px;font-weight:800}
-header small{display:block;font-size:10px;color:var(--mut);letter-spacing:2px;font-weight:600}
-.who{font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 12px}
-main{padding:0 14px calc(var(--navh) + var(--nb) + 20px)}
-nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--navh) + var(--nb));padding-bottom:var(--nb);background:#fff;border-top:1px solid var(--line);display:flex;align-items:flex-start;z-index:20}
-nav button{flex:1 1 0;min-width:0;height:var(--navh);max-height:var(--navh);border:0;background:none;font-size:11px;line-height:13px;color:#8a8a8a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:visible}
-nav button span{white-space:nowrap}
-nav button svg{width:22px;height:22px;flex-shrink:0}
-nav button.on{color:#111;font-weight:700}
-nav button.on::before{content:'';position:absolute;top:0;left:32%;right:32%;height:3px;background:#111;border-radius:0 0 3px 3px}
-nav .dot{position:absolute;top:6px;right:calc(50% - 20px);background:var(--bad);color:#fff;font-size:10px;font-weight:800;border-radius:9px;min-width:18px;height:18px;line-height:18px;padding:0 4px}
-.block{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
-.block h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
-.row:last-child{border-bottom:0}
-.row>span:first-child{text-align:left;min-width:0}
-.row>span:last-child{text-align:right;white-space:nowrap}
-.big{font-size:26px;font-weight:800}
-.pos{color:var(--ok)}.neg{color:var(--bad)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:18px;padding:7px 12px;font-size:13px;color:#111}
-.chip.on{background:#111;color:#fff;border-color:#111}
-.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:10px;background:#fff}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;display:flex;gap:10px}
-.card.gray .thumb,.card.gray .info{opacity:.5}
-.thumb{width:64px;height:64px;border-radius:10px;background:#eee center/cover no-repeat;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:10px;text-align:center}
-.cinfo{flex:1;min-width:0}
-.cinfo .t{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cinfo .s{font-size:12px;color:var(--mut);margin-top:2px}
-.nums{display:flex;gap:14px;margin-top:6px;font-size:11px;color:var(--mut);flex-wrap:wrap}
-.nums b{display:block;font-size:14px;color:#111}
-.nums b.pos{color:var(--ok)}.nums b.neg{color:var(--bad)}
-.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;background:#eee;color:#444;margin:2px 4px 0 0;text-transform:uppercase;letter-spacing:.5px}
-.b-ok{background:#e3f6ea;color:#16794a}.b-warn{background:#fff2e0;color:#b86200}.b-bad{background:#fde8e8;color:#b42318}.b-dark{background:#111;color:#fff}.b-blue{background:#e6f0ff;color:#2457a6}.b-purple{background:#f1e8ff;color:#6b3fb5}
-.actions{display:flex;gap:8px;margin-top:10px}
-.btn{border:0;border-radius:10px;padding:12px 14px;font-size:14px;font-weight:700;background:#111;color:#fff;width:100%}
-.btn.sec{background:#fff;color:#111;border:1px solid #111}
-.btn.ghost{background:#e9e9e7;color:#111}
-.btn.danger{background:#fff;color:var(--bad);border:1px solid var(--bad)}
-.btn.sm{padding:9px 10px;font-size:13px}
-.btn:disabled{opacity:.4}
-.mt{margin-top:10px}
-.empty{text-align:center;color:var(--mut);padding:30px 10px;font-size:14px}
-.pencil{border:0;background:#f0f0ef;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#111;flex-shrink:0}
-.pencil svg{width:17px;height:17px}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--bg);width:100%;max-width:560px;max-height:calc(var(--vh,1vh) * 92);overflow-y:auto;border-radius:18px 18px 0 0;padding:18px 14px calc(24px + var(--nb))}
-.sheet .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px}
-.sheet .top h2{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.x{border:0;background:#e9e9e7;border-radius:50%;width:36px;height:36px;font-size:16px;color:#111;flex-shrink:0}
-label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px;font-weight:600}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:#111;font-family:inherit}
-textarea{min-height:70px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.photos{display:flex;gap:10px;flex-wrap:wrap}
-.ph{width:76px;height:76px;border-radius:10px;background:#eee center/cover;position:relative;margin-top:6px}
-.ph button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#111;color:#fff;font-size:12px}
-.filebtn{display:block;position:relative;overflow:hidden;border:1px dashed #999;border-radius:10px;padding:11px;text-align:center;font-size:13px;font-weight:700;background:#fff;color:#111;margin:10px 0 0}
-.filebtn input{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0}
-.gallery{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
-.gallery img{height:190px;border-radius:12px}
-.hint{font-size:12px;color:var(--mut);margin-top:6px}
-.bar{height:8px;background:#eee;border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:#111}
-#toast{position:fixed;top:0;left:0;right:0;z-index:100;padding:6px 12px;font-size:12px;font-weight:700;color:#fff;text-align:center;transform:translateY(-100%);transition:transform .12s;pointer-events:none}
-#toast.show{transform:translateY(0)}
-#toast.ok{background:var(--ok)}#toast.warn{background:var(--warn)}
-.ovc{align-items:center}
-.cbox{background:#fff;border-radius:16px;padding:18px;width:86%;max-width:360px}
-.cbox p{font-size:17px;font-weight:800;margin-bottom:6px}
-.cbox .sub{font-size:13px;color:var(--mut);margin-bottom:14px}
-#login{max-width:380px;margin:70px auto;padding:0 20px}
-#login h1{font-size:32px;letter-spacing:8px;text-align:center}
-#login p{text-align:center;color:var(--mut);margin-bottom:24px;letter-spacing:2px;font-size:12px}
-.pick{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0 0;color:#111;font-size:14px}
-.pick input{width:22px;height:22px;flex-shrink:0}
-.back{border:0;background:none;font-size:14px;font-weight:700;color:#111;padding:4px 0 12px}
-</style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#f5f5f4">
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+<style>:root{--bg:#f5f5f4;--card:#fff;--ink:#111;--mut:#777;--line:#e6e6e4;--ok:#1f9d55;--warn:#e8840c;--bad:#d64545;--navh:62px;--navpad:0px;--nb:max(var(--navpad),env(safe-area-inset-bottom,0px))}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}body{font-family:-apple-system,Roboto,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px}header{position:sticky;top:0;z-index:20;background:var(--bg);padding:24px 16px 14px;display:flex;align-items:center;justify-content:space-between}header h1{font-size:20px;letter-spacing:4px;font-weight:800}header small{display:block;font-size:10px;color:var(--mut);letter-spacing:2px;font-weight:600}.who{font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 12px}main{padding:0 14px calc(var(--navh) + var(--nb) + 20px)}nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--navh) + var(--nb));padding-bottom:var(--nb);background:#fff;border-top:1px solid var(--line);display:flex;align-items:flex-start;z-index:20}nav button{flex:1 1 0;min-width:0;height:var(--navh);max-height:var(--navh);border:0;background:none;font-size:11px;line-height:13px;color:#8a8a8a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:visible}nav button span{white-space:nowrap}nav button svg{width:22px;height:22px;flex-shrink:0}nav button.on{color:#111;font-weight:700}nav button.on::before{content:'';position:absolute;top:0;left:32%;right:32%;height:3px;background:#111;border-radius:0 0 3px 3px}nav .dot{position:absolute;top:6px;right:calc(50% - 20px);background:var(--bad);color:#fff;font-size:10px;font-weight:800;border-radius:9px;min-width:18px;height:18px;line-height:18px;padding:0 4px}.block{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}.block h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.row:last-child{border-bottom:0}.row>span:first-child{text-align:left;min-width:0}.row>span:last-child{text-align:right;white-space:nowrap}.big{font-size:26px;font-weight:800}.pos{color:var(--ok)}.neg{color:var(--bad)}.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:18px;padding:7px 12px;font-size:13px;color:#111}.chip.on{background:#111;color:#fff;border-color:#111}.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:10px;background:#fff}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;display:flex;gap:10px}.card.gray .thumb,.card.gray .info{opacity:.5}.thumb{width:64px;height:64px;border-radius:10px;background:#eee center/cover no-repeat;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:10px;text-align:center}.cinfo{flex:1;min-width:0}.cinfo .t{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cinfo .s{font-size:12px;color:var(--mut);margin-top:2px}.nums{display:flex;gap:14px;margin-top:6px;font-size:11px;color:var(--mut);flex-wrap:wrap}.nums b{display:block;font-size:14px;color:#111}.nums b.pos{color:var(--ok)}.nums b.neg{color:var(--bad)}.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;background:#eee;color:#444;margin:2px 4px 0 0;text-transform:uppercase;letter-spacing:.5px}.b-ok{background:#e3f6ea;color:#16794a}.b-warn{background:#fff2e0;color:#b86200}.b-bad{background:#fde8e8;color:#b42318}.b-dark{background:#111;color:#fff}.b-blue{background:#e6f0ff;color:#2457a6}.b-purple{background:#f1e8ff;color:#6b3fb5}.actions{display:flex;gap:8px;margin-top:10px}.btn{border:0;border-radius:10px;padding:12px 14px;font-size:14px;font-weight:700;background:#111;color:#fff;width:100%}.btn.sec{background:#fff;color:#111;border:1px solid #111}.btn.ghost{background:#e9e9e7;color:#111}.btn.danger{background:#fff;color:var(--bad);border:1px solid var(--bad)}.btn.sm{padding:9px 10px;font-size:13px}.btn:disabled{opacity:.4}.mt{margin-top:10px}.empty{text-align:center;color:var(--mut);padding:30px 10px;font-size:14px}.pencil{border:0;background:#f0f0ef;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#111;flex-shrink:0}.pencil svg{width:17px;height:17px}.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--bg);width:100%;max-width:560px;max-height:calc(var(--vh,1vh) * 92);overflow-y:auto;border-radius:18px 18px 0 0;padding:18px 14px calc(24px + var(--nb))}.sheet .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px}.sheet .top h2{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.x{border:0;background:#e9e9e7;border-radius:50%;width:36px;height:36px;font-size:16px;color:#111;flex-shrink:0}label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:#111;font-family:inherit}textarea{min-height:70px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.photos{display:flex;gap:10px;flex-wrap:wrap}.ph{width:76px;height:76px;border-radius:10px;background:#eee center/cover;position:relative;margin-top:6px}.ph button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#111;color:#fff;font-size:12px}.filebtn{display:block;position:relative;overflow:hidden;border:1px dashed #999;border-radius:10px;padding:11px;text-align:center;font-size:13px;font-weight:700;background:#fff;color:#111;margin:10px 0 0}.filebtn input{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0}.gallery{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}.gallery img{height:190px;border-radius:12px}.hint{font-size:12px;color:var(--mut);margin-top:6px}.bar{height:8px;background:#eee;border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:#111}#toast{position:fixed;top:0;left:0;right:0;z-index:100;padding:6px 12px;font-size:12px;font-weight:700;color:#fff;text-align:center;transform:translateY(-100%);transition:transform .12s;pointer-events:none}#toast.show{transform:translateY(0)}#toast.ok{background:var(--ok)}#toast.warn{background:var(--warn)}.ovc{align-items:center}.cbox{background:#fff;border-radius:16px;padding:18px;width:86%;max-width:360px}.cbox p{font-size:17px;font-weight:800;margin-bottom:6px}.cbox .sub{font-size:13px;color:var(--mut);margin-bottom:14px}#login{max-width:380px;margin:70px auto;padding:0 20px}#login h1{font-size:32px;letter-spacing:8px;text-align:center}#login p{text-align:center;color:var(--mut);margin-bottom:24px;letter-spacing:2px;font-size:12px}.pick{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0 0;color:#111;font-size:14px}.pick input{width:22px;height:22px;flex-shrink:0}.back{border:0;background:none;font-size:14px;font-weight:700;color:#111;padding:4px 0 12px}</style>
 </head>
 <body>
 <div id="toast"></div>
 <div id="login" style="display:none">
-  <h1>VANTA</h1><p>STAFF</p>
-  <label>Correo</label><input id="l_e" type="email" autocomplete="username">
-  <label>Contraseña</label><input id="l_p" type="password" autocomplete="current-password">
-  <button class="btn" id="l_b" style="margin-top:18px">Entrar</button>
+<h1>VANTA</h1><p>STAFF</p>
+<label>Correo</label><input id="l_e" type="email" autocomplete="username">
+<label>Contraseña</label><input id="l_p" type="password" autocomplete="current-password">
+<button class="btn" id="l_b" style="margin-top:18px">Entrar</button>
 </div>
 <div id="app" style="display:none">
-  <header><div><h1>VANTA</h1><small>STAFF</small></div><span class="who" id="who"></span></header>
-  <main id="view"></main>
-  <nav id="nav"></nav>
+<header><div><h1>VANTA</h1><small>STAFF</small></div><span class="who" id="who"></span></header>
+<main id="view"></main>
+<nav id="nav"></nav>
 </div>
 <div id="modals"></div>
 <script type="module">
-import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, createUserWithEmailAndPassword, sendPasswordResetEmail, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, initializeFirestore, persistentLocalCache, persistentSingleTabManager, collection, doc, onSnapshot, addDoc, setDoc, updateDoc, deleteDoc, getDoc, getDocs, writeBatch, query, where, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-/* ====== CONFIGURACIÓN DEL PROYECTO "vanta-staff" ====== */
-const firebaseConfig = {
-  apiKey: "AIzaSyCqgW_YAdlg3YjgwZY6lVHw0oekOjx5YrU",
-  authDomain: "vanta-staff.firebaseapp.com",
-  projectId: "vanta-staff",
-  storageBucket: "vanta-staff.firebasestorage.app",
-  messagingSenderId: "580415441042",
-  appId: "1:580415441042:web:9c5fe411307691b943be4b"
-};
-/* ===================================================== */
-const fb = initializeApp(firebaseConfig);
-const auth = getAuth(fb);
-let db;
-try { db = initializeFirestore(fb, {localCache:persistentLocalCache({tabManager:persistentSingleTabManager()})}); } catch (e) { db = getFirestore(fb); }
-
-/* ---------- utilidades ---------- */
-const ADMINS = {'vantaperushop@gmail.com':'Anderson', 'milici.18.11@gmail.com':'Milagros'};
-const PAGOS = ['Yape', 'Plin', 'Transferencia', 'Efectivo', 'Tarjeta', 'Contraentrega'];
-const CATS = ['Shopify', 'Paquetería', 'Stickers', 'Publicidad', 'Envíos y transporte'];
-const PEST = {disponible:['Disponible', 'b-ok'], proceso:['En proceso', 'b-warn'], reservado:['Reservado', 'b-purple'], vendido:['Vendido', 'b-dark']};
-const ENV = ['Por enviar', 'En ruta', 'Entregado'];
-const EMPRESAS = ['', 'Shalom', 'Olva', 'Marvisur', 'Courier Lima', 'Otro'];
-const VEST = {pendiente:['Pendiente', 'b-warn'], aprobada:['Aprobada', 'b-ok'], reservada:['Reserva aprobada', 'b-purple'], rechazada:['Rechazada', 'b-bad'], anulada:['Anulada', 'b-bad'], cancelada:['Cancelada', 'b-bad']};
-const CEST = {solicitado:['Solicitado', 'b-warn'], aprobado:['Aprobado', 'b-ok'], rechazado:['Rechazado', 'b-bad']};
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const n = v => { const x = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(x) ? 0 : x; };
-const fmt = v => (Math.round(n(v) * 100) / 100).toLocaleString('es-PE', {minimumFractionDigits:2, maximumFractionDigits:2});
-const S_ = v => 'S/ ' + fmt(v);
-const pad = x => String(x).padStart(2, '0');
-const fstr = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-const hoy = () => fstr(new Date());
-const hace = dias => fstr(new Date(Date.now() - dias * 86400000));
-const mesActual = () => hoy().slice(0, 7);
-const fechaHora = t => { if (!t) return '—'; const d = new Date(t); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
-const fcorta = f => f ? f.slice(8, 10) + '/' + f.slice(5, 7) + '/' + f.slice(0, 4) : '—';
-const sum = (arr, f) => arr.reduce((a, x) => a + n(f(x)), 0);
-const row = (a, b) => `<div class="row"><span>${a}</span><span>${b}</span></div>`;
-const gHtml = g => `<b class="${g >= 0 ? 'pos' : 'neg'}">${S_(g)}</b>`;
-const badge = ([t, c]) => `<span class="badge ${c}">${t}</span>`;
-const arr = s => s.docs.map(d => ({id:d.id, ...d.data()}));
-const byCreado = (a, b) => (b.creado || 0) - (a.creado || 0);
-const yo = () => (auth.currentUser && auth.currentUser.email) || '';
-const nombre = e => ADMINS[e] || (S.usuarios.find(u => u.email === e) || {}).nombre || (e ? e.split('@')[0] : '—');
-const ICON = {
-  pencil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
-  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
-  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
-  tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
-  cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
-  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
-  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
-  dots:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>'
-};
-
-/* ---------- comisión por tramos de precio ---------- */
-const TRAMOS_BASE = [{min:0, monto:10}, {min:200, monto:15}, {min:300, monto:25}, {min:400, monto:35}];
-const tramosOrd = (lista = S.cfgP.tramos) => [...(lista || [])].map(t => ({min:n(t.min), monto:n(t.monto)})).sort((a, b) => a.min - b.min);
-const tramoDe = precio => { let m = 0; tramosOrd().forEach(t => { if (n(precio) >= t.min) m = t.monto; }); return m; };
-const esTramos = () => S.cfgP.modoCom !== 'pct';
-const comDe = (precio, gan) => esTramos() ? Math.min(tramoDe(precio), Math.max(0, n(gan))) : Math.max(0, n(gan)) * n(S.cfgA.pct) / 100;
-const comTxt = () => esTramos() ? 'monto fijo' : n(S.cfgA.pct) + ' %';
-const rangoTxt = (ts, i) => ts[i + 1] ? S_(ts[i].min) + ' a ' + S_(ts[i + 1].min - 0.01) : S_(ts[i].min) + ' a más';
-
-/* ---------- pantalla: barra de abajo y publicidad ---------- */
-const NAVKEY = 'vs_navpad';
-const leerPref = () => { try { return localStorage.getItem(NAVKEY) || 'auto'; } catch (e) { return 'auto'; } };
-function ajustarPantalla() {
-  const pref = leerPref(), ih = window.innerHeight, sh = (window.screen && screen.height) || 0;
-  let pad = 0;
-  if (pref === 'si') pad = 48;
-  else if (pref === 'auto' && sh && sh - ih < 40) pad = 48;
-  const r = document.documentElement.style;
-  r.setProperty('--navpad', pad + 'px');
-  r.setProperty('--vh', (ih / 100) + 'px');
-}
-window.addEventListener('resize', ajustarPantalla);
-window.addEventListener('orientationchange', () => setTimeout(ajustarPantalla, 300));
-ajustarPantalla();
-const barraHTML = () => `<div class="block"><h3>Barra de abajo</h3><div class="hint" style="margin:0 0 8px">Si los botones del celular tapan la barra, elige "Con espacio". Si queda un hueco blanco abajo, elige "Sin espacio".</div><div class="chips">${[['auto', 'Automático'], ['si', 'Con espacio'], ['no', 'Sin espacio']].map(([k, l]) => `<button class="chip ${leerPref() === k ? 'on' : ''}" data-act="navpad" data-v="${k}">${l}</button>`).join('')}</div></div>`;
-
-/* ---------- estado ---------- */
-const S = {
-  rol:null, me:null, productos:[], costos:{}, ventas:[], vadm:{}, usuarios:[], retiros:[], canjes:[], gastos:[], respaldos:null, cargando:true,
-  cfgA:{pct:0, cuentas:['Yape', 'Plin', 'BCP']}, cfgP:{minRetiro:70, minCanje:70, bonoCanje:0, modoCom:'tramos', tramos:TRAMOS_BASE},
-  edCom:null,
-  tab:'', view:null, q:'', fil:'todos', unsub:[]
-};
-
-/* ---------- avisos y ventanas ---------- */
-let tt;
-function toast(msg, type = 'ok') { const t = $('#toast'); t.textContent = msg; t.className = type + ' show'; clearTimeout(tt); tt = setTimeout(() => { t.className = type; }, 1000); }
-const err = e => { console.error(e); toast(e && e.code === 'permission-denied' ? 'Sin permiso en Firebase (revisa las reglas)' : 'Error: ' + ((e && e.message) || e), 'warn'); };
-function confirmar(msg, sub = '') {
-  return new Promise(res => {
-    const ov = document.createElement('div'); ov.className = 'ov ovc';
-    ov.innerHTML = `<div class="cbox"><p>${esc(msg)}</p><div class="sub">${esc(sub)}</div><div class="actions"><button class="btn ghost" data-r="0">No</button><button class="btn" data-r="1">Sí</button></div></div>`;
-    ov.onclick = e => { const r = e.target.dataset.r; if (r !== undefined) { ov.remove(); res(r === '1'); } };
-    document.body.appendChild(ov);
-  });
-}
-function sheet(title, html, pencil = false) {
-  const ov = document.createElement('div'); ov.className = 'ov';
-  ov.innerHTML = `<div class="sheet"><div class="top"><h2>${esc(title)}</h2><div style="display:flex;gap:8px">${pencil ? '<button class="pencil" data-a="edit">' + ICON.pencil + '</button>' : ''}<button class="x" data-a="close">✕</button></div></div><div class="body">${html}</div></div>`;
-  ov.addEventListener('click', e => { if (e.target.closest('[data-a="close"]')) ov.remove(); });
-  $('#modals').appendChild(ov);
-  return ov;
-}
-const chipsHTML = (id, opts, sel) => `<div class="chips" id="${id}">${opts.map(o => `<button class="chip ${o === sel ? 'on' : ''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
-function chipsBind(ov, id, cb) {
-  ov.querySelector('#' + id).onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; ov.querySelectorAll('#' + id + ' .chip').forEach(c => c.classList.toggle('on', c === b)); cb(b.dataset.v); };
-}
-
-/* ---------- imágenes (solo galería, se reducen) ---------- */
-function comprimirSrc(src, max, q, maxLen = 280000) {
-  return new Promise((res, rej) => {
-    const img = new Image();
-    img.onload = () => {
-      try {
-        const s = Math.min(1, max / Math.max(img.width, img.height));
-        let w = Math.round(img.width * s), h = Math.round(img.height * s), d = '', tries = 0;
-        const c = document.createElement('canvas'), x = c.getContext('2d');
-        do { c.width = w; c.height = h; x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h); d = c.toDataURL('image/jpeg', q); w = Math.round(w * 0.8); h = Math.round(h * 0.8); tries++; } while (d.length > maxLen && tries < 6);
-        res(d);
-      } catch (e) { rej(e); }
-    };
-    img.onerror = () => rej('img'); img.src = src;
-  });
-}
-function comprimir(file, max, q, maxLen) {
-  let url = null; try { url = URL.createObjectURL(file); } catch (e) {}
-  if (url) return comprimirSrc(url, max, q, maxLen).finally(() => URL.revokeObjectURL(url));
-  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => comprimirSrc(r.result, max, q, maxLen).then(res, rej); r.onerror = () => rej('read'); r.readAsDataURL(file); });
-}
-
-/* ---------- cálculos ---------- */
-const getP = id => S.productos.find(p => p.id === id);
-const getV = id => S.ventas.find(v => v.id === id);
-const costoDe = id => n(S.costos[id]);
-const A = v => S.vadm[v.id] || {};
-const pagado = a => sum(a.pagos || [], p => p.monto);
-const resta = a => Math.max(0, n(a.total) - pagado(a));
-const activa = v => v.estado === 'aprobada' || v.estado === 'reservada';
-const vencido = a => resta(a) > 0 && a.compromiso && a.compromiso < hoy();
-const thumb = p => `<div class="thumb" style="${p && p.thumb ? 'background-image:url(' + p.thumb + ')' : ''}">${p && p.thumb ? '' : 'Sin foto'}</div>`;
-function gastosMes() {
-  const rec = sum(S.gastos.filter(g => g.recurrente && g.activo !== false), g => g.monto);
-  const pun = sum(S.gastos.filter(g => !g.recurrente && String(g.fecha || '') >= hace(30)), g => g.monto);
-  return {rec, pun, total:rec + pun};
-}
-
-const esVenta = v => v.estado === 'aprobada' && v.tipo !== 'canje';
-function mesesDesde(t) { if (!t) return 1; const d = new Date(t), h = new Date(); return Math.max(1, (h.getFullYear() - d.getFullYear()) * 12 + h.getMonth() - d.getMonth() + 1); }
-function neto(mes) {
-  const ok = v => v.estado === 'aprobada' && (!mes || String(A(v).fechaVenta || '').startsWith(mes));
-  const vs = S.ventas.filter(ok), G = sum(vs, v => A(v).ganancia);
-  const pag = sum(vs.filter(v => v.retiroId), v => A(v).comision), porPag = sum(vs.filter(v => !v.retiroId), v => A(v).comision), C = pag + porPag;
-  const gas = mes ? sum(S.gastos.filter(g => g.recurrente && g.activo !== false), g => g.monto) + sum(S.gastos.filter(g => !g.recurrente && String(g.fecha || '').startsWith(mes)), g => g.monto)
-    : sum(S.gastos.filter(g => g.recurrente), g => n(g.monto) * mesesDesde(g.creado)) + sum(S.gastos.filter(g => !g.recurrente), g => g.monto);
-  return {n:vs.length, G, pag, porPag, C, gas, neto:G - C - gas, pct:G > 0 ? C / G * 100 : 0};
-}
-let rkKey = '';
-function actualizarRanking() {
-  if (S.rol !== 'admin' || S.cargando || !S.usuarios.length) return;
-  const mes = mesActual(), t = {};
-  S.ventas.filter(v => esVenta(v) && v.staffUid && String(A(v).fechaVenta || '').startsWith(mes)).forEach(v => { t[v.staffUid] = (t[v.staffUid] || 0) + n(v.precioFinal); });
-  const orden = Object.entries(t).sort((a, b) => b[1] - a[1]), pos = {};
-  orden.forEach(([uid], i) => { pos[uid] = i + 1; });
-  const rk = {mes, pos, total:S.usuarios.filter(u => u.activo !== false).length}, key = JSON.stringify(rk);
-  if (key === rkKey || key === JSON.stringify(S.cfgP.ranking || {})) { rkKey = key; return; }
-  rkKey = key; setDoc(doc(db, 'configPublica', 'app'), {ranking:rk}, {merge:true}).catch(() => {});
-}
-const netoHTML = x => `${row('Ganancia de ventas (' + x.n + ')', S_(x.G))}${row('− Comisiones pagadas', S_(x.pag))}${row('− Comisiones por pagar', S_(x.porPag))}${row('− Gastos', S_(x.gas))}${row('<b>Ganancia neta real</b>', gHtml(x.neto))}${row('% efectivo en comisiones', x.pct.toFixed(1) + ' % de tu ganancia')}`;
-
-/* ---------- login ---------- */
-$('#l_b').onclick = async () => {
-  const e = $('#l_e').value.trim(), p = $('#l_p').value;
-  if (!e || !p) return toast('Escribe correo y contraseña', 'warn');
-  try { await signInWithEmailAndPassword(auth, e, p); } catch (x) { toast('Correo o contraseña incorrectos', 'warn'); }
-};
-function limpiar() { S.unsub.forEach(f => f()); S.unsub = []; S.productos = []; S.ventas = []; S.retiros = []; S.usuarios = []; S.vadm = {}; S.costos = {}; S.gastos = []; S.canjes = []; S.me = null; S.view = null; S.cargando = true; }
-onAuthStateChanged(auth, async u => {
-  limpiar();
-  if (!u) { S.rol = null; $('#app').style.display = 'none'; $('#login').style.display = 'block'; return; }
-  if (ADMINS[u.email]) { S.rol = 'admin'; S.tab = 'panel'; iniciarAdmin(); }
-  else {
-    try {
-      const d = await getDoc(doc(db, 'usuarios', u.uid));
-      if (!d.exists() || d.data().activo === false) { toast('Tu cuenta no está activa', 'warn'); await signOut(auth); return; }
-      S.me = {id:d.id, ...d.data()}; S.rol = 'staff'; S.tab = 'catalogo'; iniciarStaff();
-    } catch (e) { err(e); await signOut(auth); return; }
-  }
-  $('#login').style.display = 'none'; $('#app').style.display = 'block';
-  $('#who').textContent = S.rol === 'admin' ? ADMINS[u.email] + ' · Admin' : S.me.nombre;
-  render();
-});
-let rqT;
-const rq = () => { clearTimeout(rqT); rqT = setTimeout(render, 40); };
-const sub = (ref, fn) => S.unsub.push(onSnapshot(ref, x => { fn(x); rq(); }, err));
-function iniciarAdmin() {
-  sub(collection(db, 'productos'), s => { S.productos = arr(s).sort(byCreado); S.cargando = false; });
-  sub(collection(db, 'costos'), s => { S.costos = {}; s.docs.forEach(d => { S.costos[d.id] = n(d.data().costo); }); });
-  sub(collection(db, 'ventas'), s => { S.ventas = arr(s).sort(byCreado); });
-  sub(collection(db, 'ventasAdmin'), s => { S.vadm = {}; s.docs.forEach(d => { S.vadm[d.id] = d.data(); }); });
-  sub(collection(db, 'usuarios'), s => { S.usuarios = arr(s).sort((a, b) => String(a.nombre).localeCompare(String(b.nombre))); });
-  sub(collection(db, 'retiros'), s => { S.retiros = arr(s).sort(byCreado); });
-  sub(collection(db, 'gastos'), s => { S.gastos = arr(s).sort(byCreado); });
-  sub(collection(db, 'canjes'), s => { S.canjes = arr(s).sort(byCreado); });
-  sub(doc(db, 'configAdmin', 'app'), d => { if (d.exists()) S.cfgA = {...S.cfgA, ...d.data()}; });
-  sub(doc(db, 'configPublica', 'app'), d => { if (d.exists()) S.cfgP = {...S.cfgP, ...d.data()}; });
-}
-function iniciarStaff() {
-  const uid = auth.currentUser.uid;
-  sub(collection(db, 'productos'), s => { S.productos = arr(s).sort(byCreado); S.cargando = false; });
-  sub(query(collection(db, 'ventas'), where('staffUid', '==', uid)), s => { S.ventas = arr(s).sort(byCreado); });
-  sub(query(collection(db, 'retiros'), where('staffUid', '==', uid)), s => { S.retiros = arr(s).sort(byCreado); });
-  sub(query(collection(db, 'canjes'), where('staffUid', '==', uid)), s => { S.canjes = arr(s).sort(byCreado); });
-  sub(doc(db, 'usuarios', uid), d => { if (!d.exists() || d.data().activo === false) { toast('Tu cuenta fue desactivada', 'warn'); signOut(auth); return; } S.me = {id:d.id, ...d.data()}; });
-  sub(doc(db, 'configPublica', 'app'), d => { if (d.exists()) S.cfgP = {...S.cfgP, ...d.data()}; });
-}
-
-/* ---------- navegación ---------- */
-function navItems() {
-  if (S.rol === 'admin') {
-    const pend = S.ventas.filter(v => v.estado === 'pendiente').length + S.retiros.filter(r => r.estado === 'solicitado').length + S.ventas.filter(v => v.reporte && !v.reporte.resuelto).length + S.canjes.filter(c => c.estado === 'solicitado').length;
-    return [['panel', 'Panel', ICON.home], ['aprobar', 'Aprobar', ICON.check, pend], ['productos', 'Productos', ICON.tag], ['cobros', 'Cobros', ICON.cash], ['mas', 'Más', ICON.dots]];
-  }
-  return [['catalogo', 'Catálogo', ICON.tag], ['misventas', 'Mis ventas', ICON.list], ['saldo', 'Mi saldo', ICON.cash], ['perfil', 'Perfil', ICON.user]];
-}
-$('#nav').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; S.tab = b.dataset.t; S.view = null; S.edCom = null; S.q = ''; S.fil = 'todos'; render(); window.scrollTo(0, 0); };
-function render() {
-  if (!S.rol) return;
-  $('#nav').innerHTML = navItems().map(([k, l, i, c]) => `<button data-t="${k}" class="${S.tab === k ? 'on' : ''}">${i}<span>${l}</span>${c ? '<span class="dot">' + c + '</span>' : ''}</button>`).join('');
-  const ae = document.activeElement, keep = ae && ae.id === 'q' ? ae.selectionStart : null;
-  const V = {panel:vPanel, aprobar:vAprobar, productos:vProductos, cobros:vCobros, mas:vMas, catalogo:vCatalogo, misventas:vMisVentas, saldo:vSaldo, perfil:vPerfil};
-  actualizarRanking();
-  $('#view').innerHTML = S.cargando ? '<div class="empty">Cargando…</div>' : (V[S.tab] || (() => ''))();
-  if (keep !== null) { const q = $('#q'); if (q) { q.focus(); try { q.setSelectionRange(keep, keep); } catch (x) {} } }
-}
-const buscador = ph => `<input class="search" id="q" placeholder="${ph}" value="${esc(S.q)}">`;
-const filtroQ = (list, f) => { const q = S.q.toLowerCase().trim(); return q ? list.filter(x => f(x).toLowerCase().includes(q)) : list; };
-const filChips = opts => `<div class="chips">${opts.map(([k, l]) => `<button class="chip ${S.fil === k ? 'on' : ''}" data-act="fil" data-v="${k}">${l}</button>`).join('')}</div>`;
-  /* =================== VISTAS ADMIN =================== */
-function vPanel() {
-  const mes = mesActual(), apr = S.ventas.filter(v => v.estado === 'aprobada'), delMes = apr.filter(v => String(A(v).fechaVenta || '').startsWith(mes));
-  const act = S.ventas.filter(activa), porCobrar = sum(act, v => resta(A(v))), venc = act.filter(v => vencido(A(v)));
-  const cuentas = {}; act.concat(apr).filter((v, i, a) => a.indexOf(v) === i).forEach(v => (A(v).pagos || []).forEach(p => { if (p.metodo !== 'Canje' && String(p.fecha).startsWith(mes)) cuentas[p.cuenta || '—'] = (cuentas[p.cuenta || '—'] || 0) + n(p.monto); }));
-  const rk = {}; delMes.filter(v => v.tipo !== 'canje').forEach(v => { const k = v.staffNombre || 'Directa'; rk[k] = rk[k] || {c:0, t:0}; rk[k].c++; rk[k].t += n(v.precioFinal); });
-  const pend = S.ventas.filter(v => v.estado === 'pendiente').length, ret = S.retiros.filter(r => r.estado === 'solicitado').length, cj = S.canjes.filter(c => c.estado === 'solicitado').length;
-  const porEnviar = S.ventas.filter(v => activa(v) && A(v).envioEstado && A(v).envioEstado !== 'Entregado').length;
-  return `${pend || ret || cj ? `<div class="block" data-act="tab" data-v="aprobar"><h3>Por revisar</h3>${row('Ventas pendientes', '<b>' + pend + '</b>')}${row('Retiros solicitados', '<b>' + ret + '</b>')}${row('Canjes solicitados', '<b>' + cj + '</b>')}</div>` : ''}
-  <div class="block"><h3>Ventas del mes</h3><div class="big">${S_(sum(delMes, v => A(v).total))}</div>${row('Productos vendidos', delMes.length)}${row('Ganancia (antes de comisiones)', gHtml(sum(delMes, v => A(v).ganancia)))}${row('Comisiones generadas', S_(sum(delMes, v => A(v).comision)))}</div>
-  <div class="block"><h3>Cobros</h3>${row('Total por cobrar', '<b>' + S_(porCobrar) + '</b>')}${row('Pagos vencidos', venc.length ? '<b class="neg">' + venc.length + '</b>' : '0')}${row('Comisiones por pagar al staff', S_(sum(S.usuarios, u => u.saldo)))}${row('Envíos pendientes', porEnviar)}</div>
-  <div class="block"><h3>Ganancia neta real del mes</h3>${netoHTML(neto(mes))}</div>
-  <div class="block"><h3>Dinero recibido este mes por cuenta</h3>${Object.entries(cuentas).sort((a, b) => b[1] - a[1]).map(([k, v]) => row(esc(k), S_(v))).join('') || '<div class="hint">Aún no hay pagos este mes.</div>'}</div>
-  <div class="block"><h3>Ranking del mes</h3>${Object.entries(rk).sort((a, b) => b[1].t - a[1].t).map(([k, o], i) => row((i + 1) + '. ' + esc(k) + ` (${o.c})`, S_(o.t))).join('') || '<div class="hint">Aún no hay ventas este mes.</div>'}</div>`;
-}
-function vAprobar() {
-  const pend = S.ventas.filter(v => v.estado === 'pendiente'), ret = S.retiros.filter(r => r.estado === 'solicitado'), rep = S.ventas.filter(v => v.reporte && !v.reporte.resuelto);
-  return `<div class="block"><h3>Ventas pendientes (${pend.length})</h3>${pend.map(v => `<div class="card" data-act="revisar" data-id="${v.id}">${thumb(v)}<div class="cinfo"><div class="t">${esc(v.productoNombre)}</div><div class="s">${esc(v.staffNombre)} · ${fechaHora(v.creado)}</div><div>${badge(v.tipo === 'reserva' ? ['Reserva', 'b-purple'] : ['Venta', 'b-blue'])}</div><div class="nums"><span>Precio<b>${S_(v.precio)}</b></span>${v.tipo === 'reserva' ? `<span>Adelanto<b>${S_(v.adelanto)}</b></span>` : ''}<span>Cliente<b>${esc((v.cliente && v.cliente.nombre) || '—')}</b></span></div></div></div>`).join('') || '<div class="hint">No hay ventas por aprobar.</div>'}</div>
-  <div class="block"><h3>Retiros solicitados (${ret.length})</h3>${ret.map(r => `<div class="card" data-act="retiro" data-id="${r.id}"><div class="cinfo"><div class="t">${esc(r.staffNombre)}</div><div class="s">${fechaHora(r.creado)} · ${(r.ventas || []).length} venta(s)</div></div><div class="big" style="font-size:18px">${S_(r.monto)}</div></div>`).join('') || '<div class="hint">No hay retiros solicitados.</div>'}</div>
-  <div class="block"><h3>Canjes solicitados (${S.canjes.filter(c => c.estado === 'solicitado').length})</h3>${S.canjes.filter(c => c.estado === 'solicitado').map(c => `<div class="card" data-act="canje" data-id="${c.id}">${thumb(c)}<div class="cinfo"><div class="t">${esc(c.productoNombre)}</div><div class="s">${esc(c.staffNombre)} · ${fechaHora(c.creado)}</div><div class="nums"><span>Saldo usado<b>${S_(c.saldoUsado)}</b></span><span>Diferencia<b>${S_(c.diferencia)}</b></span></div></div></div>`).join('') || '<div class="hint">No hay canjes solicitados.</div>'}</div>
-  <div class="block"><h3>Reportes del staff (${rep.length})</h3>${rep.map(v => `<div class="card" data-act="reporte" data-id="${v.id}"><div class="cinfo"><div class="t">${esc(v.productoNombre)}</div><div class="s">${esc(v.staffNombre)} · ${fechaHora(v.reporte.fecha)}</div><div class="s" style="color:#111">"${esc(v.reporte.texto)}"</div></div></div>`).join('') || '<div class="hint">No hay reportes.</div>'}</div>`;
-}
-function vProductos() {
-  const tabs = [['todos', 'Todos'], ['disponible', 'Disponibles'], ['proceso', 'En proceso'], ['reservado', 'Reservados'], ['vendido', 'Vendidos']];
-  let list = S.fil === 'todos' ? S.productos : S.productos.filter(p => p.estado === S.fil);
-  list = filtroQ(list, p => [p.nombre, p.marca, p.codigo].join(' '));
-  return `<button class="btn" data-act="nuevoProd" style="margin-bottom:12px">+ Nuevo producto</button>${filChips(tabs.map(([k, l]) => [k, l + ' (' + (k === 'todos' ? S.productos.length : S.productos.filter(p => p.estado === k).length) + ')']))}${buscador('Buscar producto')}
-  ${list.map(p => { const c = costoDe(p.id), g = n(p.precio) - c; return `<div class="card" data-act="prodDet" data-id="${p.id}">${thumb(p)}<div class="cinfo"><div class="t">${esc(p.nombre)}</div><div class="s">${esc(p.marca)}${p.codigo ? ' · ' + esc(p.codigo) : ''}</div><div>${badge(PEST[p.estado] || ['—', ''])}</div><div class="nums"><span>Precio<b>${S_(p.precio)}</b></span><span>Costo<b>${S_(c)}</b></span><span>Ganancia<b class="${g >= 0 ? 'pos' : 'neg'}">${S_(g)}</b></span></div></div></div>`; }).join('') || '<div class="empty">No hay productos.</div>'}`;
-}
-function vCobros() {
-  const tabs = [['todos', 'Por cobrar'], ['envios', 'Envíos'], ['reservas', 'Reservas'], ['ventas', 'Ventas']];
-  let list;
-  if (S.fil === 'envios') list = S.ventas.filter(v => activa(v) && A(v).envioEstado && A(v).envioEstado !== 'Entregado');
-  else if (S.fil === 'reservas') list = S.ventas.filter(v => v.estado === 'reservada');
-  else if (S.fil === 'ventas') list = S.ventas.filter(v => v.estado === 'aprobada').sort((a, b) => String(A(b).fechaVenta).localeCompare(String(A(a).fechaVenta)));
-  else list = S.ventas.filter(v => activa(v) && resta(A(v)) > 0).sort((a, b) => String(A(a).compromiso || '9').localeCompare(String(A(b).compromiso || '9')));
-  list = filtroQ(list, v => [v.productoNombre, v.staffNombre, v.cliente && v.cliente.nombre].join(' '));
-  return `${filChips(tabs)}${buscador('Buscar por producto, cliente o vendedor')}${list.map(v => { const a = A(v), r = resta(a); return `<div class="card" data-act="ventaDet" data-id="${v.id}">${thumb(v)}<div class="cinfo"><div class="t">${esc(v.productoNombre)}</div><div class="s">${esc((v.cliente && v.cliente.nombre) || 'Sin cliente')} · ${esc(v.staffNombre || '—')}</div><div>${badge(VEST[v.estado])}${a.metodo ? badge([esc(a.metodo), '']) : ''}${a.envioEstado ? badge([esc(a.envioEstado), a.envioEstado === 'Entregado' ? 'b-ok' : 'b-blue']) : ''}${vencido(a) ? badge(['Vencido', 'b-bad']) : ''}</div><div class="nums"><span>Total<b>${S_(a.total)}</b></span><span>Pagado<b>${S_(pagado(a))}</b></span><span>Resta<b class="${r > 0 ? 'neg' : 'pos'}">${S_(r)}</b></span>${a.compromiso && r > 0 ? `<span>Compromiso<b>${fcorta(a.compromiso)}</b></span>` : ''}</div></div></div>`; }).join('') || '<div class="empty">No hay registros.</div>'}`;
-}
-function vMas() {
-  if (S.view === 'personal') return vPersonal();
-  if (S.view === 'gastos') return vGastos();
-  if (S.view === 'comision') return vComision();
-  if (S.view === 'cuentas') return vCuentas();
-  if (S.view === 'backup') return vBackup();
-  const gm = gastosMes();
-  return `<div class="block"><h3>Personal</h3>${row('Vendedores activos', S.usuarios.filter(u => u.activo !== false).length)}<button class="btn mt" data-act="view" data-v="personal">Ver personal</button></div>
-  <div class="block"><h3>Comisión y análisis</h3>${row('Comisión actual', esTramos() ? 'Monto fijo por precio' : n(S.cfgA.pct) + ' % de la ganancia')}${row('Mínimo de retiro', S_(S.cfgP.minRetiro))}<button class="btn sec mt" data-act="view" data-v="comision">Abrir análisis</button></div>
-  <div class="block"><h3>Gastos</h3>${row('Gastos mensuales estimados', S_(gm.total))}<button class="btn sec mt" data-act="view" data-v="gastos">Abrir gastos</button></div>
-  <div class="block"><h3>Cuentas de pago</h3>${row('Cuentas registradas', (S.cfgA.cuentas || []).length)}<button class="btn sec mt" data-act="view" data-v="cuentas">Editar cuentas</button></div>
-  <div class="block"><h3>Copia de seguridad</h3><div class="hint" style="margin:0 0 10px">Guarda y restaura todos los datos de Vanta Staff.</div><button class="btn sec" data-act="view" data-v="backup">Abrir copia de seguridad</button></div>
-  ${barraHTML()}
-  <div class="block"><h3>Cuenta</h3>${row('Usuario', esc(ADMINS[yo()]) + ' · ' + esc(yo()))}<button class="btn sec mt" data-act="logout">Cerrar sesión</button></div>`;
-}
-const atras = '<button class="back" data-act="view" data-v="">← Más</button>';
-function vPersonal() {
-  return `${atras}<button class="btn" data-act="nuevoStaff" style="margin-bottom:12px">+ Agregar vendedor</button>${S.usuarios.map(u => { const vs = S.ventas.filter(v => v.staffUid === u.id && esVenta(v)); return `<div class="card" data-act="staffDet" data-id="${u.id}"><div class="cinfo"><div class="t">${esc(u.nombre)}</div><div class="s">${esc(u.email)}</div><div>${badge(u.activo !== false ? ['Activo', 'b-ok'] : ['Desactivado', 'b-bad'])}</div><div class="nums"><span>Ventas<b>${vs.length}</b></span><span>Vendido<b>${S_(sum(vs, v => v.precioFinal))}</b></span><span>Saldo comisión<b>${S_(u.saldo)}</b></span></div></div></div>`; }).join('') || '<div class="empty">Aún no agregas vendedores.</div>'}`;
-}
-function vGastos() {
-  const gm = gastosMes(), rec = S.gastos.filter(g => g.recurrente), pun = S.gastos.filter(g => !g.recurrente).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
-  const card = g => `<div class="card" data-act="gastoDet" data-id="${g.id}"><div class="cinfo"><div class="t">${esc(g.categoria)}</div><div class="s">${g.recurrente ? 'Cada mes' : fcorta(g.fecha)}${g.concepto ? ' · ' + esc(g.concepto) : ''}</div>${g.recurrente ? badge(g.activo !== false ? ['Activo', 'b-ok'] : ['Pausado', '']) : ''}</div><div style="font-weight:800;white-space:nowrap">${S_(g.monto)}</div></div>`;
-  return `${atras}<button class="btn" data-act="nuevoGasto" style="margin-bottom:12px">+ Nuevo gasto</button>
-  <div class="block"><h3>Gastos mensuales estimados</h3><div class="big">${S_(gm.total)}</div>${row('Recurrentes activos', S_(gm.rec))}${row('Puntuales (últimos 30 días)', S_(gm.pun))}<div class="hint">Solo lo ven las administradoras. Se usa en el análisis de comisión.</div></div>
-  <div class="block"><h3>Mensuales (se repiten)</h3>${rec.map(card).join('') || '<div class="hint">Sin gastos mensuales.</div>'}</div>
-  <div class="block"><h3>Puntuales</h3>${pun.map(card).join('') || '<div class="hint">Sin gastos puntuales.</div>'}</div>`;
-}
-function analisis() {
-  const conDatos = S.productos.filter(p => n(p.precio) > 0 && costoDe(p.id) > 0);
-  const margen = conDatos.length ? sum(conDatos, p => (n(p.precio) - costoDe(p.id)) / n(p.precio)) / conDatos.length * 100 : 0;
-  const v30 = S.ventas.filter(v => v.estado === 'aprobada' && String(A(v).fechaVenta || '') >= hace(30));
-  const g30 = sum(v30, v => Math.max(0, n(A(v).ganancia))), gm = gastosMes().total;
-  const max = g30 > 0 ? Math.max(0, Math.min(25, (g30 - gm) / g30 * 100)) : 0;
-  const bajos = conDatos.filter(p => (n(p.precio) - costoDe(p.id)) / n(p.precio) < 0.2);
-  return {margen, g30, gm, max, bajos, n30:v30.length, nProd:conDatos.length};
-}
-function vComision() {
-  const a = analisis(), lo = Math.floor(a.max * 0.5), hi = Math.floor(a.max * 0.8);
-  if (!S.edCom) S.edCom = {modo:esTramos() ? 'tramos' : 'pct', tramos:tramosOrd()};
-  const E = S.edCom, ed = E.modo === 'tramos';
-  let rec;
-  if (!a.n30) rec = '<div class="hint">Aún no hay ventas aprobadas en los últimos 30 días. Cuando las haya, verás el % máximo seguro. Mientras tanto, apunta a una ganancia mensual mayor a tus gastos (' + S_(a.gm) + ').</div>';
-  else if (a.g30 <= a.gm) rec = '<div class="hint neg">Tu ganancia de los últimos 30 días no cubre tus gastos mensuales. Cualquier comisión te dejaría en pérdida.</div>';
-  else rec = row('<b>% máximo seguro</b>', '<b>' + a.max.toFixed(1) + ' %</b>') + row('<b>Rango recomendado</b>', '<b class="pos">' + lo + ' % – ' + hi + ' %</b>') + '<div class="hint">El rango deja un colchón por si un mes vendes menos. Nunca pasa del 25 %.</div>';
-  const tsOrd = tramosOrd(E.tramos);
-  const tramosEd = E.tramos.map((t, i) => `<div class="g2" style="align-items:end"><div><label>Desde (S/)</label><input data-tr="${i}" data-f="min" type="number" inputmode="decimal" step="1" value="${n(t.min)}"></div><div><label>Comisión (S/)</label><div style="display:flex;gap:6px"><input style="min-width:0" data-tr="${i}" data-f="monto" type="number" inputmode="decimal" step="1" value="${n(t.monto)}">${E.tramos.length > 1 ? `<button class="btn danger sm" style="width:auto" data-act="delTramo" data-v="${i}">✕</button>` : ''}</div></div></div>`).join('');
-  const ds = S.productos.filter(p => p.estado === 'disponible');
-  const gp = sum(ds, p => Math.max(0, n(p.precio) - costoDe(p.id))), cp = sum(ds, p => comDe(p.precio, n(p.precio) - costoDe(p.id)));
-  const tabla = ds.map(p => { const g = n(p.precio) - costoDe(p.id), c = comDe(p.precio, g), alto = g > 0 && c / g > 0.3; return row(esc(p.nombre) + '<div class="hint">' + S_(p.precio) + ' · comisión ' + S_(c) + (alto ? ' · ' + badge(['Revisa precio', 'b-warn']) : '') + '</div>', '<span class="hint">Te queda</span><br>' + gHtml(g - c)); }).join('') || '<div class="hint">No hay productos disponibles.</div>';
-  return `${atras}
-  <div class="block"><h3>Tipo de comisión</h3><div class="chips"><button class="chip ${ed ? 'on' : ''}" data-act="comModo" data-v="tramos">Monto fijo por precio</button><button class="chip ${!ed ? 'on' : ''}" data-act="comModo" data-v="pct">% de la ganancia</button></div>
-  ${ed ? `<div class="hint" style="margin:0 0 4px">El vendedor gana un monto fijo según el precio final de venta. Nunca gana más que tu ganancia de esa venta, así no sales en pérdida.</div>${tramosEd}<button class="btn ghost sm mt" data-act="addTramo">+ Agregar tramo</button>
-  <div class="mt">${tsOrd.map((t, i) => row(rangoTxt(tsOrd, i), '<b>' + S_(t.monto) + '</b>')).join('')}</div>`
-  : `<label>% de comisión sobre la ganancia</label><input id="c_pct" type="number" inputmode="decimal" step="0.5" value="${n(S.cfgA.pct)}">`}</div>
-  <div class="block"><h3>Retiros y canjes</h3><label>Mínimo para retirar (S/)</label><input id="c_min" type="number" inputmode="decimal" step="1" value="${n(S.cfgP.minRetiro)}"><div class="g2"><div><label>Mínimo para canjear (S/)</label><input id="c_mc" type="number" inputmode="decimal" step="1" value="${n(S.cfgP.minCanje)}"></div><div><label>% adicional por canje</label><input id="c_bc" type="number" inputmode="decimal" step="0.5" value="${n(S.cfgP.bonoCanje)}"></div></div><button class="btn mt" data-act="guardarCom">Guardar</button><div class="hint">Los cambios se aplican a las ventas que apruebes desde ahora.</div></div>
-  <div class="block"><h3>Ganancia neta real (desde el inicio)</h3>${netoHTML(neto(''))}</div>
-  <div class="block"><h3>Proyección del stock disponible</h3>${row('Productos disponibles', ds.length)}${row('Ganancia si se vende todo', S_(gp))}${row('Comisión (' + comTxt() + ') si todo lo vende el staff', S_(cp))}${row('<b>Te quedaría</b>', gHtml(gp - cp))}</div>
-  ${esTramos() ? `<div class="block"><h3>Comisión por producto</h3>${tabla}<div class="hint">"Revisa precio": la comisión se lleva más del 30 % de tu ganancia.</div></div>` : `<div class="block"><h3>Simulación</h3><label>Prueba un porcentaje</label><input id="simPct" type="number" inputmode="decimal" step="0.5" value="${n(S.cfgA.pct)}"><div id="simBox">${simHTML(n(S.cfgA.pct))}</div></div>`}
-  <div class="block"><h3>Análisis</h3>${row('Margen promedio de tus productos', a.nProd ? a.margen.toFixed(1) + ' %' : '—')}${row('Ganancia últimos 30 días (' + a.n30 + ' ventas)', S_(a.g30))}${row('Gastos mensuales', S_(a.gm))}${row('Te queda antes de comisiones', gHtml(a.g30 - a.gm))}${esTramos() ? '' : rec}</div>
-  <div class="block"><h3>Productos con margen bajo (menos de 20 %)</h3>${a.bajos.map(p => row(esc(p.nombre) + ' <span class="hint">' + esc(p.marca) + '</span>', (((n(p.precio) - costoDe(p.id)) / n(p.precio)) * 100).toFixed(1) + ' %')).join('') || '<div class="hint">Ninguno.</div>'}</div>`;
-}
-function simHTML(pct) {
-  const a = analisis(), com = a.g30 * n(pct) / 100, queda = a.g30 - com - a.gm;
-  return row('Comisiones a pagar (30 días)', S_(com)) + row('Te queda después de comisiones y gastos', gHtml(queda)) + (a.n30 ? '' : '<div class="hint">Sin ventas en los últimos 30 días para simular.</div>');
-}
-function vCuentas() {
-  const cs = S.cfgA.cuentas || [];
-  return `${atras}<div class="block"><h3>Cuentas donde recibes dinero</h3>${cs.map((c, i) => `<div class="row"><span>${esc(c)}</span><span><button class="btn danger sm" style="width:auto" data-act="delCuenta" data-v="${i}">Quitar</button></span></div>`).join('') || '<div class="hint">Sin cuentas.</div>'}<label>Nueva cuenta</label><input id="nuevaCuenta" placeholder="Ej: Yape Milagros, BCP Anderson, Interbank"><button class="btn mt" data-act="addCuenta">Agregar</button></div>`;
-}
-function vBackup() {
-  const l = S.respaldos;
-  const lista = l === null ? '<div class="hint">Cargando…</div>' : l.length ? l.map(r => `<div class="card"><div class="cinfo"><div class="t">${fechaHora(r.creado)}</div><div class="s">${n(r.np)} productos · ${n(r.nv)} ventas · ${n(r.nu)} vendedores${r.por ? ' · ' + esc(nombre(r.por)) : ''}</div><div class="actions"><button class="btn danger sm" data-act="borrarCopia" data-id="${r.id}">Eliminar</button><button class="btn sm" data-act="restCopia" data-id="${r.id}">Restaurar</button></div></div></div>`).join('') : '<div class="hint">Aún no tienes copias.</div>';
-  return `${atras}<div class="block"><h3>Copia en la nube</h3><button class="btn" data-act="hacerCopia">Hacer copia ahora</button><div style="margin-top:12px">${lista}</div></div>
-  <div class="block"><h3>Copia en tu celular</h3><div class="hint" style="margin:0 0 10px">Copia los datos como texto para guardarlos en WhatsApp, Notas o un correo.</div><button class="btn sec" data-act="copiarTexto">Copiar respaldo</button><button class="btn ghost mt" data-act="restTexto">Restaurar desde texto</button></div>
-  <div class="hint" style="text-align:center">No incluye las fotos (se quedan en la nube) ni las contraseñas del staff.</div>`;
-}
-
-/* =================== VISTAS STAFF =================== */
-function vCatalogo() {
-  let list = S.productos.filter(p => p.estado === 'disponible' || p.estado === 'proceso');
-  list = filtroQ(list, p => [p.nombre, p.marca, p.codigo].join(' '));
-  return `${buscador('Buscar producto')}${list.map(p => `<div class="card ${p.estado === 'proceso' ? 'gray' : ''}"><div data-act="verProd" data-id="${p.id}">${thumb(p)}</div><div class="cinfo"><div class="info" data-act="verProd" data-id="${p.id}"><div class="t">${esc(p.nombre)}</div><div class="s">${esc(p.marca)}${p.codigo ? ' · ' + esc(p.codigo) : ''}</div>${p.estado === 'proceso' ? badge(['En proceso', 'b-warn']) : ''}<div class="nums"><span>Precio<b>${S_(p.precio)}</b></span>${esTramos() ? `<span>Tu comisión<b class="pos">${S_(tramoDe(p.precio))}</b></span>` : ''}</div></div>${p.estado === 'disponible' ? `<div class="actions"><button class="btn sec sm" data-act="sReservar" data-id="${p.id}">Reservar</button><button class="btn sm" data-act="sVender" data-id="${p.id}">Vender</button></div>` : ''}</div></div>`).join('') || '<div class="empty">No hay productos disponibles.</div>'}`;
-}
-function vMisVentas() {
-  const apr = S.ventas.filter(esVenta);
-  const tabs = [['todos', 'Todas'], ['pendiente', 'Pendientes'], ['aprobada', 'Aprobadas'], ['reservada', 'Reservas'], ['rechazada', 'Rechazadas']];
-  let list = S.fil === 'todos' ? S.ventas : S.ventas.filter(v => v.estado === S.fil);
-  const rk = S.cfgP.ranking, mipos = rk && rk.mes === mesActual() && rk.pos ? rk.pos[auth.currentUser.uid] : null;
-  return `<div class="block"><h3>Ranking del mes</h3><div class="big">${mipos ? mipos + '.º lugar' : '—'}</div><div class="hint">${mipos ? 'De ' + rk.total + ' vendedores. ¡Sigue así!' : 'Aún no tienes ventas aprobadas este mes.'}</div></div>
-  <div class="block"><h3>Mi resumen</h3>${row('Ventas aprobadas', apr.length)}${row('Total vendido', S_(sum(apr, v => v.precioFinal)))}${row('Saldo de comisión', '<b>' + S_(S.me && S.me.saldo) + '</b>')}</div>${filChips(tabs)}
-  ${list.map(v => { const rp = v.reporte; return `<div class="card">${thumb(v)}<div class="cinfo"><div class="t">${esc(v.productoNombre)}</div><div class="s">${fechaHora(v.creado)} · ${v.tipo === 'reserva' ? 'Reserva' : v.tipo === 'canje' ? 'Canje' : 'Venta'}</div><div>${badge(VEST[v.estado])}${v.retiroId ? badge(['Comisión pagada', 'b-blue']) : ''}</div><div class="nums"><span>Precio<b>${S_(v.precioFinal || v.precio)}</b></span><span>Cliente<b>${esc((v.cliente && v.cliente.nombre) || '—')}</b></span></div>${v.motivo ? '<div class="s neg">Motivo: ' + esc(v.motivo) + '</div>' : ''}${rp ? `<div class="s">Reporte: "${esc(rp.texto)}" ${rp.resuelto ? '<b class="pos">· Respondido</b>' + (rp.respuesta ? ': ' + esc(rp.respuesta) : '') : '<b>· En revisión</b>'}</div>` : ''}${(v.estado === 'aprobada' || v.estado === 'reservada') && (!rp || rp.resuelto) ? `<div class="actions"><button class="btn ghost sm" data-act="sReportar" data-id="${v.id}">Reportar problema</button></div>` : ''}</div></div>`; }).join('') || '<div class="empty">Aún no tienes ventas aquí.</div>'}`;
-}
-function vSaldo() {
-  const saldo = n(S.me && S.me.saldo), min = n(S.cfgP.minRetiro), mc = n(S.cfgP.minCanje), bono = n(S.cfgP.bonoCanje), meta = Math.min(min || mc, mc || min), pct = meta ? Math.min(100, saldo / meta * 100) : 100;
-  const pendR = S.retiros.find(r => r.estado === 'solicitado'), pendC = S.canjes.find(c => c.estado === 'solicitado');
-  const incl = S.ventas.filter(v => v.estado === 'aprobada' && v.comisionada && !v.retiroId);
-  let accion = '';
-  if (pendR) accion = `<div class="hint"><b>Retiro solicitado por ${S_(pendR.monto)}</b> el ${fechaHora(pendR.creado)}. En espera de pago.</div>`;
-  else if (pendC) accion = `<div class="hint"><b>Canje solicitado: ${esc(pendC.productoNombre)}</b>. En espera de aprobación.</div>`;
-  else {
-    if (saldo >= min && saldo > 0) accion += '<button class="btn mt" data-act="sRetiro">Solicitar retiro</button>';
-    if (saldo >= mc && saldo > 0) accion += `<button class="btn sec mt" data-act="sCanje">Canjear por producto${bono ? ' (+' + bono + ' %)' : ''}</button>`;
-    if (!accion) accion = `<div class="hint">Te faltan <b>${S_(meta - saldo)}</b> para poder retirar o canjear (mínimo ${S_(meta)}).</div>`;
-    if (bono && saldo >= mc) accion += `<div class="hint">Si canjeas, tu saldo vale <b>${S_(saldo * (1 + bono / 100))}</b> en productos.</div>`;
-  }
-  const hist = [...S.retiros.map(r => ({t:r.creado, txt:'Retiro', m:r.monto, e:r.estado === 'pagado' ? ['Pagado', 'b-ok'] : ['Solicitado', 'b-warn']})), ...S.canjes.map(c => ({t:c.creado, txt:'Canje: ' + esc(c.productoNombre), m:c.saldoUsado, e:CEST[c.estado] || ['—', '']}))].sort((a, b) => b.t - a.t);
-  return `<div class="block"><h3>Mi saldo de comisión</h3><div class="big">${S_(saldo)}</div><div class="bar"><i style="width:${pct}%"></i></div>${accion}</div>
-  <div class="block"><h3>Ventas incluidas en mi saldo (${incl.length})</h3>${incl.map(v => row(esc(v.productoNombre) + '<div class="hint">' + fechaHora(v.aprobadoEn || v.creado) + '</div>', S_(v.precioFinal))).join('') || '<div class="hint">Aún no hay ventas aprobadas en tu saldo.</div>'}</div>
-  <div class="block"><h3>Historial de retiros y canjes</h3>${hist.map(h => row(h.txt + '<div class="hint">' + fechaHora(h.t) + '</div>', S_(h.m) + '<br>' + badge(h.e))).join('') || '<div class="hint">Aún no tienes retiros ni canjes.</div>'}</div>`;
-}
-function vPerfil() {
-  const m = S.me || {};
-  return `<div class="block"><h3>Mi perfil</h3>${row('Nombre', esc(m.nombre))}${row('Correo', esc(m.email))}${m.tel ? row('Teléfono', esc(m.tel)) : ''}</div>
-  <div class="block"><h3>Cambiar contraseña</h3><label>Nueva contraseña</label><input id="np1" type="password"><label>Repite la contraseña</label><input id="np2" type="password"><button class="btn mt" data-act="cambiarPass">Cambiar contraseña</button></div>
-  ${barraHTML()}
-  <button class="btn sec" data-act="logout">Cerrar sesión</button>`;
-}
-
-/* =================== FORMULARIOS ADMIN =================== */
-async function formProd(id) {
-  const p = id ? getP(id) : null; let fotos = [];
-  if (p) { try { const d = await getDoc(doc(db, 'media', id)); if (d.exists()) fotos = [...(d.data().fotos || [])]; } catch (e) { err(e); } }
-  const v = (k, d = '') => esc(p && p[k] !== undefined && p[k] !== null ? p[k] : d);
-  const ov = sheet(p ? 'Editar producto' : 'Nuevo producto', `
-  <div class="block"><h3>Producto</h3><label>Nombre *</label><input id="p_n" value="${v('nombre')}">
-    <div class="g2"><div><label>Marca *</label><input id="p_m" value="${v('marca')}"></div><div><label>Código</label><input id="p_c" value="${v('codigo')}"></div></div>
-    <label>Descripción (opcional)</label><textarea id="p_d" placeholder="Color, tamaño, detalles…">${v('descripcion')}</textarea></div>
-  <div class="block"><h3>Fotos <span id="p_fc"></span></h3><div class="photos" id="p_f"></div><label class="filebtn">🖼 Elegir de la galería<input type="file" accept="image/*" id="p_g"></label><div class="hint">Hasta 3 fotos.</div></div>
-  <div class="block"><h3>Precios</h3><div class="g2"><div><label>Precio de venta (S/) *</label><input id="p_pv" type="number" inputmode="decimal" step="0.01" value="${v('precio')}"></div><div><label>Costo total (S/) *</label><input id="p_co" type="number" inputmode="decimal" step="0.01" value="${p ? costoDe(id) || '' : ''}"></div></div>
-    <div class="hint">El costo total incluye todo (compra, taxes, envío por kilo, flete, caja…). Solo lo ven las administradoras.</div>
-    <div class="row mt"><span>Ganancia</span><span id="p_g2"></span></div></div>
-  <button class="btn" id="p_ok">Guardar</button>${p ? '<button class="btn danger mt" id="p_del">Eliminar producto</button>' : ''}`);
-  const q = s => ov.querySelector(s);
-  const draw = () => { q('#p_f').innerHTML = fotos.map((f, i) => `<div class="ph" style="background-image:url(${f})"><button data-i="${i}">✕</button></div>`).join(''); q('#p_fc').textContent = fotos.length + '/3'; };
-  const gan = () => { const pv = n(q('#p_pv').value), co = n(q('#p_co').value); q('#p_g2').innerHTML = gHtml(pv - co) + (pv ? ' · ' + ((pv - co) / pv * 100).toFixed(1) + ' %' : ''); };
-  draw(); gan(); ov.addEventListener('input', gan);
-  q('#p_f').onclick = e => { const i = e.target.dataset.i; if (i !== undefined) { fotos.splice(+i, 1); draw(); } };
-  q('#p_g').addEventListener('change', async e => {
-    const f = e.target.files && e.target.files[0]; if (!f) return;
-    if (fotos.length >= 3) { e.target.value = ''; return toast('Máximo 3 fotos', 'warn'); }
-    try { fotos.push(await comprimir(f, 900, 0.6, 280000)); draw(); } catch (x) { toast('No se pudo leer la imagen', 'warn'); }
-    e.target.value = '';
-  });
-  q('#p_ok').onclick = async () => {
-    const d = {nombre:q('#p_n').value.trim(), marca:q('#p_m').value.trim(), codigo:q('#p_c').value.trim(), descripcion:q('#p_d').value.trim(), precio:n(q('#p_pv').value)};
-    const costo = n(q('#p_co').value);
-    if (!d.nombre || !d.marca) return toast('Falta nombre o marca', 'warn');
-    if (!d.precio) return toast('Falta el precio de venta', 'warn');
-    if (!costo) return toast('Falta el costo total', 'warn');
-    const btn = q('#p_ok'); btn.disabled = true; btn.textContent = 'Guardando…';
-    try {
-      d.thumb = fotos[0] ? await comprimirSrc(fotos[0], 160, 0.6) : null;
-      let pid = id;
-      if (p) await updateDoc(doc(db, 'productos', id), d);
-      else pid = (await addDoc(collection(db, 'productos'), {...d, estado:'disponible', creado:Date.now()})).id;
-      await setDoc(doc(db, 'media', pid), {fotos});
-      await setDoc(doc(db, 'costos', pid), {costo});
-      ov.remove(); toast(p ? 'Producto actualizado' : 'Producto guardado');
-    } catch (e) { err(e); btn.disabled = false; btn.textContent = 'Guardar'; }
-  };
-  const del = q('#p_del');
-  if (del) del.onclick = async () => {
-    if (!await confirmar('¿Eliminar este producto?', 'Las ventas ya registradas se conservan.')) return;
-    try { const b = writeBatch(db); b.delete(doc(db, 'productos', id)); b.delete(doc(db, 'media', id)); b.delete(doc(db, 'costos', id)); await b.commit(); ov.remove(); toast('Producto eliminado'); } catch (e) { err(e); }
-  };
-}
-async function verProducto(id, admin) {
-  const p = getP(id); if (!p) return;
-  const ov = sheet(p.nombre, '<div class="empty">Cargando…</div>', admin);
-  if (admin) ov.querySelector('[data-a="edit"]').onclick = () => { ov.remove(); formProd(id); };
-  let fotos = []; try { const d = await getDoc(doc(db, 'media', id)); if (d.exists()) fotos = d.data().fotos || []; } catch (e) { err(e); }
-  const c = costoDe(id);
-  let h = (fotos.length ? `<div class="gallery">${fotos.map(f => `<img src="${f}">`).join('')}</div>` : '') +
-    `<div class="block">${row('Marca', esc(p.marca))}${row('Código', esc(p.codigo || '—'))}${p.descripcion ? row('Descripción', esc(p.descripcion)) : ''}${row('Precio de venta', '<b>' + S_(p.precio) + '</b>')}${!admin && esTramos() ? row('Tu comisión', '<b class="pos">' + S_(tramoDe(p.precio)) + '</b>') : ''}${admin ? row('Costo total', S_(c)) + row('Ganancia', gHtml(n(p.precio) - c)) + row('Estado', badge(PEST[p.estado] || ['—', ''])) : ''}</div>`;
-  if (admin && p.estado === 'disponible') h += '<div class="actions"><button class="btn sec" id="d_res">Registrar reserva</button><button class="btn" id="d_ven">Registrar venta</button></div>';
-  if (!admin && p.estado === 'disponible') h += '<div class="actions"><button class="btn sec" id="d_res">Reservar</button><button class="btn" id="d_ven">Vender</button></div>';
-  ov.querySelector('.body').innerHTML = h;
-  const r = ov.querySelector('#d_res'), v = ov.querySelector('#d_ven');
-  if (r) r.onclick = () => { ov.remove(); admin ? aprobarForm(null, p, 'reserva') : sVentaForm(id, 'reserva'); };
-  if (v) v.onclick = () => { ov.remove(); admin ? aprobarForm(null, p, 'venta') : sVentaForm(id, 'venta'); };
-}
-  /* ---------- aprobar (o venta directa de administradora) ---------- */
-function aprobarForm(v, pDirecto, tipoDirecto) {
-  const p = v ? getP(v.productoId) : pDirecto, tipo = v ? v.tipo : tipoDirecto, esRes = tipo === 'reserva';
-  if (!p) return toast('El producto ya no existe', 'warn');
-  const costo = costoDe(p.id), pct = n(S.cfgA.pct), staffUid = v ? v.staffUid : null, cl = (v && v.cliente) || {};
-  const cuentas = S.cfgA.cuentas && S.cfgA.cuentas.length ? S.cfgA.cuentas : ['—'];
-  const ov = sheet(v ? (esRes ? 'Aprobar reserva' : 'Aprobar venta') : (esRes ? 'Registrar reserva' : 'Registrar venta'), `
-  <div class="block"><div style="font-weight:700">${esc(p.nombre)}</div><div class="hint">${esc(p.marca)}${v ? ' · Vendedor: ' + esc(v.staffNombre) : ' · Venta directa'}</div>${v && v.nota ? '<div class="hint">Nota del vendedor: ' + esc(v.nota) + '</div>' : ''}</div>
-  <div class="block"><h3>Cliente</h3><div class="g2"><div><label>Nombre</label><input id="a_cn" value="${esc(cl.nombre || '')}"></div><div><label>Teléfono</label><input id="a_ct" type="tel" value="${esc(cl.tel || '')}"></div></div></div>
-  <div class="block"><h3>Venta</h3><label>Precio final (S/)</label><input id="a_p" type="number" inputmode="decimal" step="0.01" value="${n(v ? v.precio : p.precio) || ''}">
-    <label>Envío</label>${chipsHTML('a_t', ['S/ 0', 'Personalizado'], 'S/ 0')}
-    <div id="a_pw" style="display:none"><label>Destino</label><input id="a_d" value="${esc((v && v.destino) || '')}" placeholder="Ej: Lima, Provincia, Arequipa…"><label>Monto del envío (S/)</label><input id="a_m" type="number" inputmode="decimal" step="0.01"></div></div>
-  <div class="block"><h3>Pago</h3><label>Método</label>${chipsHTML('a_mp', PAGOS, 'Yape')}
-    <label>Cuenta donde entró el dinero</label><select id="a_cu">${cuentas.map(c => `<option>${esc(c)}</option>`).join('')}</select>
-    <label>Tipo de pago</label>${chipsHTML('a_pt', ['Completo', 'En partes'], esRes ? 'En partes' : 'Completo')}
-    <div id="a_pp" style="display:${esRes ? 'block' : 'none'}"><div class="g2"><div><label>Adelanto (S/)</label><input id="a_ad" type="number" inputmode="decimal" step="0.01" value="${n(v && v.adelanto) || ''}"></div><div><label>Fecha de compromiso</label><input id="a_fc" type="date"></div></div><div class="hint" id="a_rs"></div></div>
-    <label>Descripción (opcional)</label><textarea id="a_ds"></textarea></div>
-  <div class="block">${row('Costo total', S_(costo))}${row('Ganancia', '<span id="a_g"></span>')}${staffUid ? row('Comisión (' + comTxt() + ')', '<span id="a_co"></span>') : ''}${esRes && staffUid ? '<div class="hint">En reservas, la comisión se suma cuando la conviertas en venta.</div>' : ''}</div>
-  <button class="btn" id="a_ok">${v ? 'Aprobar' : 'Guardar'}</button>${v ? '<button class="btn danger mt" id="a_no">Rechazar</button>' : ''}`);
-  const q = s => ov.querySelector(s);
-  let envT = 'S/ 0', met = 'Yape', pT = esRes ? 'En partes' : 'Completo';
-  const env = () => envT === 'S/ 0' ? 0 : n(q('#a_m').value);
-  const calc = () => {
-    const pr = n(q('#a_p').value), g = pr - costo - env();
-    q('#a_g').innerHTML = gHtml(g);
-    if (q('#a_co')) q('#a_co').textContent = esRes ? '—' : S_(comDe(pr, g));
-    q('#a_rs').textContent = 'Resta: ' + S_(Math.max(0, pr - n(q('#a_ad').value)));
-  };
-  chipsBind(ov, 'a_t', x => { envT = x; q('#a_pw').style.display = x === 'S/ 0' ? 'none' : 'block'; calc(); });
-  chipsBind(ov, 'a_mp', x => { met = x; });
-  chipsBind(ov, 'a_pt', x => { pT = x; q('#a_pp').style.display = x === 'En partes' ? 'block' : 'none'; calc(); });
-  ov.addEventListener('input', calc); calc();
-  q('#a_ok').onclick = async () => {
-    const precio = n(q('#a_p').value); if (!precio) return toast('Falta el precio final', 'warn');
-    if (envT !== 'S/ 0' && q('#a_m').value === '') return toast('Falta el monto del envío', 'warn');
-    const actual = getP(p.id);
-    if (!actual || (v ? actual.estado !== 'proceso' && actual.estado !== 'disponible' : actual.estado !== 'disponible')) return toast('Ese producto ya no está disponible', 'warn');
-    if (!await confirmar('¿Estás seguro?', (esRes ? 'Se registrará la reserva' : 'Se registrará la venta') + ' por ' + S_(precio) + '.')) return;
-    const envio = env(), gan = precio - costo - envio, cuenta = q('#a_cu').value, ad = n(q('#a_ad').value);
-    const com = !esRes && staffUid ? comDe(precio, gan) : 0;
-    const pagos = pT === 'Completo' ? [{fecha:hoy(), monto:precio, metodo:met, cuenta}] : (ad > 0 ? [{fecha:hoy(), monto:ad, metodo:met, cuenta}] : []);
-    const adm = {total:precio, costo, envio, destino:envT === 'S/ 0' ? '' : q('#a_d').value.trim(), metodo:met, cuenta, pagoTipo:pT, pagos, compromiso:pT === 'En partes' ? q('#a_fc').value : '', descripcion:q('#a_ds').value.trim(), ganancia:gan, comisionPct:esRes || esTramos() ? 0 : pct, comisionModo:esTramos() ? 'tramos' : 'pct', comision:com, fechaVenta:esRes ? '' : hoy(), aprobadoPor:yo(), aprobadoEn:Date.now(), envioEstado:'Por enviar', empresa:'', rastreo:''};
-    const cliente = {nombre:q('#a_cn').value.trim(), tel:q('#a_ct').value.trim()};
-    try {
-      const b = writeBatch(db);
-      const ref = v ? doc(db, 'ventas', v.id) : doc(collection(db, 'ventas'));
-      const est = esRes ? 'reservada' : 'aprobada';
-      if (v) b.update(ref, {estado:est, precioFinal:precio, cliente, aprobadoEn:Date.now(), comisionada:!esRes && !!staffUid});
-      else b.set(ref, {productoId:p.id, productoNombre:p.nombre, marca:p.marca, thumb:p.thumb || null, staffUid:null, staffNombre:'Directa (' + ADMINS[yo()] + ')', tipo, precio, precioFinal:precio, cliente, destino:adm.destino, nota:'', estado:est, creado:Date.now(), aprobadoEn:Date.now(), comisionada:false});
-      b.set(doc(db, 'ventasAdmin', ref.id), adm);
-      b.update(doc(db, 'productos', p.id), {estado:esRes ? 'reservado' : 'vendido'});
-      if (com > 0) b.update(doc(db, 'usuarios', staffUid), {saldo:increment(com), totalComision:increment(com)});
-      await b.commit(); ov.remove(); toast(esRes ? 'Reserva registrada' : 'Venta registrada');
-    } catch (e) { err(e); }
-  };
-  const no = q('#a_no');
-  if (no) no.onclick = () => { ov.remove(); rechazar(v); };
-}
-function rechazar(v) {
-  const ov = sheet('Rechazar', `<div class="block"><label>Motivo (lo verá el vendedor)</label><textarea id="r_m" placeholder="Ej: el cliente canceló"></textarea></div><button class="btn danger" id="r_ok">Rechazar venta</button>`);
-  ov.querySelector('#r_ok').onclick = async () => {
-    if (!await confirmar('¿Rechazar esta venta?', 'El producto vuelve a estar disponible.')) return;
-    try { const b = writeBatch(db); b.update(doc(db, 'ventas', v.id), {estado:'rechazada', motivo:ov.querySelector('#r_m').value.trim(), revisadoPor:yo()}); const p = getP(v.productoId); if (p && p.estado === 'proceso') b.update(doc(db, 'productos', p.id), {estado:'disponible'}); await b.commit(); ov.remove(); toast('Venta rechazada'); } catch (e) { err(e); }
-  };
-}
-function ventaDet(id) {
-  const v = getV(id); if (!v) return; const a = A(v), r = resta(a);
-  const ov = sheet(v.productoNombre, `
-  <div class="block">${row('Estado', badge(VEST[v.estado]))}${row('Tipo', v.tipo === 'reserva' ? 'Reserva' : 'Venta')}${row('Vendedor', esc(v.staffNombre || '—'))}${row('Cliente', esc((v.cliente && v.cliente.nombre) || '—'))}${v.cliente && v.cliente.tel ? row('Teléfono', esc(v.cliente.tel)) : ''}${row('Aprobada', fechaHora(a.aprobadoEn) + (a.aprobadoPor ? ' · ' + esc(nombre(a.aprobadoPor)) : ''))}</div>
-  <div class="block"><h3>Números</h3>${row('Precio final', '<b>' + S_(a.total) + '</b>')}${row('Costo total', S_(a.costo))}${row('Envío' + (a.destino ? ' (' + esc(a.destino) + ')' : ''), S_(a.envio))}${row('Ganancia', gHtml(a.ganancia))}${v.staffUid ? row('Comisión (' + (a.comisionModo === 'tramos' ? 'monto fijo' : n(a.comisionPct) + ' %') + ')', S_(a.comision)) : ''}</div>
-  <div class="block"><h3>Pagos</h3>${(a.pagos || []).map(p => row(fcorta(p.fecha) + ' · ' + esc(p.metodo) + '<div class="hint">' + esc(p.cuenta || '') + '</div>', S_(p.monto))).join('') || '<div class="hint">Sin pagos aún.</div>'}${row('<b>Pagado</b>', S_(pagado(a)))}${row('<b>Resta</b>', r > 0 ? '<b class="neg">' + S_(r) + '</b>' : '<b class="pos">S/ 0.00</b>')}${a.compromiso && r > 0 ? row('Fecha de compromiso', fcorta(a.compromiso) + (vencido(a) ? ' ' + badge(['Vencido', 'b-bad']) : '')) : ''}${a.descripcion ? row('Descripción', esc(a.descripcion)) : ''}</div>
-  ${a.envioEstado ? `<div class="block"><h3>Envío</h3>${row('Estado', badge([esc(a.envioEstado), a.envioEstado === 'Entregado' ? 'b-ok' : 'b-blue']))}${a.empresa ? row('Empresa', esc(a.empresa)) : ''}${a.rastreo ? row('Código de rastreo', esc(a.rastreo)) : ''}${activa(v) ? '<button class="btn sec mt" id="v_en">Actualizar envío</button>' : ''}</div>` : ''}
-  ${activa(v) && r > 0 ? '<button class="btn" id="v_pg">Registrar pago</button>' : ''}
-  ${v.estado === 'reservada' ? '<button class="btn mt" id="v_cv">Convertir en venta</button><button class="btn danger mt" id="v_cr">Cancelar reserva</button>' : ''}
-  ${v.estado === 'aprobada' && !v.retiroId && v.tipo !== 'canje' ? '<button class="btn danger mt" id="v_an">Anular venta</button>' : ''}`);
-  const q = s => ov.querySelector(s);
-  if (q('#v_pg')) q('#v_pg').onclick = () => { ov.remove(); registrarPago(id); };
-  if (q('#v_en')) q('#v_en').onclick = () => { ov.remove(); envioForm(id); };
-  if (q('#v_cv')) q('#v_cv').onclick = async () => {
-    const pct = n(S.cfgA.pct), com = v.staffUid ? comDe(a.total, a.ganancia) : 0;
-    if (!await confirmar('¿Convertir en venta?', 'El producto pasa a Vendido' + (v.staffUid ? ' y se suma ' + S_(com) + ' de comisión al vendedor.' : '.'))) return;
-    try { const b = writeBatch(db); b.update(doc(db, 'ventas', id), {estado:'aprobada', comisionada:!!v.staffUid}); b.update(doc(db, 'ventasAdmin', id), {fechaVenta:hoy(), comisionPct:esTramos() ? 0 : pct, comisionModo:esTramos() ? 'tramos' : 'pct', comision:com}); b.update(doc(db, 'productos', v.productoId), {estado:'vendido'}); if (com > 0) b.update(doc(db, 'usuarios', v.staffUid), {saldo:increment(com), totalComision:increment(com)}); await b.commit(); ov.remove(); toast('Convertida en venta'); } catch (e) { err(e); }
-  };
-  if (q('#v_cr')) q('#v_cr').onclick = async () => {
-    if (!await confirmar('¿Cancelar la reserva?', 'El producto vuelve a estar disponible. Los pagos recibidos quedan registrados.')) return;
-    try { const b = writeBatch(db); b.update(doc(db, 'ventas', id), {estado:'cancelada'}); b.update(doc(db, 'ventasAdmin', id), {cancelada:true}); if (getP(v.productoId)) b.update(doc(db, 'productos', v.productoId), {estado:'disponible'}); await b.commit(); ov.remove(); toast('Reserva cancelada'); } catch (e) { err(e); }
-  };
-  if (q('#v_an')) q('#v_an').onclick = async () => {
-    if (!await confirmar('¿Anular esta venta?', 'El producto vuelve a estar disponible' + (n(a.comision) > 0 ? ' y se descuentan ' + S_(a.comision) + ' del saldo del vendedor.' : '.'))) return;
-    try { const b = writeBatch(db); b.update(doc(db, 'ventas', id), {estado:'anulada'}); b.update(doc(db, 'ventasAdmin', id), {anulada:true}); if (getP(v.productoId)) b.update(doc(db, 'productos', v.productoId), {estado:'disponible'}); if (n(a.comision) > 0 && v.staffUid) b.update(doc(db, 'usuarios', v.staffUid), {saldo:increment(-n(a.comision)), totalComision:increment(-n(a.comision))}); await b.commit(); ov.remove(); toast('Venta anulada'); } catch (e) { err(e); }
-  };
-}
-function registrarPago(id) {
-  const v = getV(id), a = A(v), cuentas = S.cfgA.cuentas && S.cfgA.cuentas.length ? S.cfgA.cuentas : ['—'];
-  const ov = sheet('Registrar pago', `<div class="block"><div style="font-weight:700">${esc(v.productoNombre)}</div><div class="hint">Resta ${S_(resta(a))}</div>
-  <div class="g2"><div><label>Monto (S/)</label><input id="g_m" type="number" inputmode="decimal" step="0.01" value="${resta(a)}"></div><div><label>Fecha</label><input id="g_f" type="date" value="${hoy()}"></div></div>
-  <label>Método</label>${chipsHTML('g_mp', PAGOS, a.metodo || 'Yape')}<label>Cuenta</label><select id="g_cu">${cuentas.map(c => `<option ${c === a.cuenta ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div><button class="btn" id="g_ok">Guardar pago</button>`);
-  let met = a.metodo || 'Yape'; chipsBind(ov, 'g_mp', x => { met = x; });
-  ov.querySelector('#g_ok').onclick = async () => {
-    const m = n(ov.querySelector('#g_m').value); if (!m) return toast('Falta el monto', 'warn');
-    if (!await confirmar('¿Estás seguro?', 'Se registrará un pago de ' + S_(m) + '.')) return;
-    try { await updateDoc(doc(db, 'ventasAdmin', id), {pagos:[...(a.pagos || []), {fecha:ov.querySelector('#g_f').value || hoy(), monto:m, metodo:met, cuenta:ov.querySelector('#g_cu').value}]}); ov.remove(); toast('Pago registrado'); } catch (e) { err(e); }
-  };
-}
-function retiroDet(id) {
-  const r = S.retiros.find(x => x.id === id); if (!r) return;
-  const vs = (r.ventas || []).map(getV).filter(Boolean);
-  const ov = sheet('Retiro de ' + r.staffNombre, `<div class="block"><div class="big">${S_(r.monto)}</div><div class="hint">Solicitado ${fechaHora(r.creado)} · El vendedor confirmó que sus ventas están correctas.</div></div>
-  <div class="block"><h3>Ventas incluidas (${vs.length})</h3>${vs.map(v => row(esc(v.productoNombre) + '<div class="hint">' + fcorta(A(v).fechaVenta) + '</div>', S_(A(v).comision))).join('')}</div>
-  ${r.estado === 'solicitado' ? '<button class="btn" id="t_ok">Marcar como pagado</button>' : ''}`);
-  const ok = ov.querySelector('#t_ok');
-  if (ok) ok.onclick = async () => {
-    if (!await confirmar('¿Ya pagaste este retiro?', 'Se descontarán ' + S_(r.monto) + ' del saldo de ' + r.staffNombre + '.')) return;
-    try { const b = writeBatch(db); b.update(doc(db, 'retiros', id), {estado:'pagado', pagadoEn:Date.now(), pagadoPor:yo()}); b.update(doc(db, 'usuarios', r.staffUid), {saldo:increment(-n(r.monto))}); vs.forEach(v => b.update(doc(db, 'ventas', v.id), {retiroId:id})); await b.commit(); ov.remove(); toast('Retiro pagado'); } catch (e) { err(e); }
-  };
-}
-function reporteResp(id) {
-  const v = getV(id);
-  const ov = sheet('Reporte', `<div class="block"><div style="font-weight:700">${esc(v.productoNombre)}</div><div class="hint">${esc(v.staffNombre)} · ${fechaHora(v.reporte.fecha)}</div><div class="mt">"${esc(v.reporte.texto)}"</div></div><div class="block"><label>Respuesta (la verá el vendedor)</label><textarea id="rp_t"></textarea></div><button class="btn" id="rp_ok">Responder y cerrar</button><button class="btn sec mt" id="rp_v">Ver la venta</button>`);
-  ov.querySelector('#rp_v').onclick = () => { ov.remove(); ventaDet(id); };
-  ov.querySelector('#rp_ok').onclick = async () => {
-    try { await updateDoc(doc(db, 'ventas', id), {reporte:{...v.reporte, resuelto:true, respuesta:ov.querySelector('#rp_t').value.trim(), respondidoPor:yo()}}); ov.remove(); toast('Reporte respondido'); } catch (e) { err(e); }
-  };
-}
-function envioForm(id) {
-  const v = getV(id), a = A(v); let st = a.envioEstado || 'Por enviar';
-  const ov = sheet('Actualizar envío', `<div class="block"><div style="font-weight:700">${esc(v.productoNombre)}</div><div class="hint">${esc((v.cliente && v.cliente.nombre) || '')}${a.destino ? ' · ' + esc(a.destino) : ''}</div>
-  <label>Estado</label>${chipsHTML('e_s', ENV, st)}<div class="g2"><div><label>Empresa</label><select id="e_e">${EMPRESAS.map(x => `<option value="${x}" ${x === (a.empresa || '') ? 'selected' : ''}>${x || '—'}</option>`).join('')}</select></div><div><label>Código de rastreo</label><input id="e_r" value="${esc(a.rastreo || '')}"></div></div></div><button class="btn" id="e_ok">Guardar</button>`);
-  chipsBind(ov, 'e_s', x => { st = x; });
-  ov.querySelector('#e_ok').onclick = async () => {
-    try { await updateDoc(doc(db, 'ventasAdmin', id), {envioEstado:st, empresa:ov.querySelector('#e_e').value, rastreo:ov.querySelector('#e_r').value.trim()}); ov.remove(); toast('Envío actualizado'); } catch (e) { err(e); }
-  };
-}
-function canjeDet(id) {
-  const c = S.canjes.find(x => x.id === id); if (!c) return;
-  const costo = costoDe(c.productoId), recibe = n(c.saldoUsado) + n(c.diferencia), res = recibe - costo;
-  const cuentas = S.cfgA.cuentas && S.cfgA.cuentas.length ? S.cfgA.cuentas : ['—'];
-  const ov = sheet('Canje de ' + c.staffNombre, `<div class="block"><div style="font-weight:700">${esc(c.productoNombre)}</div><div class="hint">Solicitado ${fechaHora(c.creado)}</div>
-  ${row('Precio del producto', S_(c.precio))}${row('Saldo usado', S_(c.saldoUsado))}${row('Bono (' + n(c.bono) + ' %)', S_(n(c.precio) - n(c.diferencia) - n(c.saldoUsado)))}${row('Diferencia que paga el vendedor', S_(c.diferencia))}</div>
-  <div class="block"><h3>¿Te conviene?</h3>${row('Recibes (saldo + diferencia)', S_(recibe))}${row('Costo del producto', S_(costo))}${row('<b>Resultado</b>', gHtml(res))}${res < 0 ? '<div class="hint neg">Este canje te deja en pérdida.</div>' : ''}</div>
-  ${c.estado === 'solicitado' ? `${n(c.diferencia) > 0 ? `<div class="block"><h3>Pago de la diferencia</h3><label>Método</label>${chipsHTML('k_mp', PAGOS, 'Yape')}<label>Cuenta</label><select id="k_cu">${cuentas.map(x => `<option>${esc(x)}</option>`).join('')}</select></div>` : ''}<button class="btn" id="k_ok">Aprobar canje</button><button class="btn danger mt" id="k_no">Rechazar</button>` : row('Estado', badge(CEST[c.estado]))}`);
-  const q = s => ov.querySelector(s); let met = 'Yape';
-  if (q('#k_mp')) chipsBind(ov, 'k_mp', x => { met = x; });
-  if (q('#k_ok')) q('#k_ok').onclick = async () => {
-    const p = getP(c.productoId);
-    if (!p || p.estado === 'vendido' || p.estado === 'reservado') return toast('Ese producto ya no está disponible', 'warn');
-    const u = S.usuarios.find(x => x.id === c.staffUid);
-    if (!u || n(u.saldo) + 0.01 < n(c.saldoUsado)) return toast('El vendedor ya no tiene saldo suficiente', 'warn');
-    if (!await confirmar('¿Aprobar canje?', 'Se descontarán ' + S_(c.saldoUsado) + ' del saldo de ' + c.staffNombre + ' y el producto pasará a Vendido.')) return;
-    try {
-      const b = writeBatch(db), ref = doc(collection(db, 'ventas')), cuenta = q('#k_cu') ? q('#k_cu').value : '';
-      const pagos = [{fecha:hoy(), monto:n(c.saldoUsado), metodo:'Canje', cuenta:'Saldo de comisión'}];
-      if (n(c.diferencia) > 0) pagos.push({fecha:hoy(), monto:n(c.diferencia), metodo:met, cuenta});
-      b.update(doc(db, 'canjes', id), {estado:'aprobado', aprobadoPor:yo(), aprobadoEn:Date.now(), ventaId:ref.id});
-      b.update(doc(db, 'usuarios', c.staffUid), {saldo:increment(-n(c.saldoUsado))});
-      b.update(doc(db, 'productos', c.productoId), {estado:'vendido'});
-      b.set(ref, {productoId:c.productoId, productoNombre:c.productoNombre, marca:p.marca, thumb:p.thumb || null, staffUid:c.staffUid, staffNombre:c.staffNombre, tipo:'canje', precio:n(c.precio), precioFinal:n(c.precio), cliente:{nombre:c.staffNombre + ' (canje)', tel:''}, destino:'', nota:'', estado:'aprobada', creado:Date.now(), aprobadoEn:Date.now(), comisionada:false});
-      b.set(doc(db, 'ventasAdmin', ref.id), {total:recibe, costo, envio:0, destino:'', metodo:n(c.diferencia) > 0 ? met : 'Canje', cuenta, pagoTipo:'Completo', pagos, compromiso:'', descripcion:'Canje de saldo (bono ' + n(c.bono) + ' %)', ganancia:res, comisionPct:0, comision:0, fechaVenta:hoy(), aprobadoPor:yo(), aprobadoEn:Date.now(), envioEstado:'Por enviar', empresa:'', rastreo:''});
-      if (n(c.saldoUsado) + 0.01 >= n(u.saldo)) (c.ventas || []).forEach(vid => { if (getV(vid)) b.update(doc(db, 'ventas', vid), {retiroId:id}); });
-      await b.commit(); ov.remove(); toast('Canje aprobado');
-    } catch (e) { err(e); }
-  };
-  if (q('#k_no')) q('#k_no').onclick = async () => {
-    if (!await confirmar('¿Rechazar este canje?', 'El producto vuelve a estar disponible y el saldo no se toca.')) return;
-    try { const b = writeBatch(db); b.update(doc(db, 'canjes', id), {estado:'rechazado', revisadoPor:yo()}); const p = getP(c.productoId); if (p && p.estado === 'proceso') b.update(doc(db, 'productos', p.id), {estado:'disponible'}); await b.commit(); ov.remove(); toast('Canje rechazado'); } catch (e) { err(e); }
-  };
-}
-
-/* ---------- copia de seguridad ---------- */
-const datosRespaldo = () => JSON.stringify({v:1, app:'staff', fecha:new Date().toISOString(), productos:S.productos.map(({thumb, ...p}) => p), costos:S.costos, ventas:S.ventas, ventasAdmin:S.vadm, usuarios:S.usuarios, retiros:S.retiros, canjes:S.canjes, gastos:S.gastos, configAdmin:S.cfgA, configPublica:S.cfgP});
-async function cargarRespaldos() {
-  try { const snap = await getDocs(collection(db, 'respaldos')); S.respaldos = snap.docs.map(d => ({id:d.id, ...d.data()})).sort((a, b) => b.creado - a.creado); }
-  catch (e) { err(e); S.respaldos = []; }
-  render();
-}
-async function hacerCopia() {
-  const json = datosRespaldo();
-  if (json.length > 950000) return toast('Hay demasiados datos para la nube. Usa "Copiar respaldo".', 'warn');
-  try {
-    const id = String(Date.now()), b = writeBatch(db);
-    b.set(doc(db, 'respaldosData', id), {data:json});
-    b.set(doc(db, 'respaldos', id), {creado:Date.now(), np:S.productos.length, nv:S.ventas.length, nu:S.usuarios.length, por:yo()});
-    await b.commit(); toast('Copia guardada'); cargarRespaldos();
-  } catch (e) { err(e); }
-}
-async function restaurar(o) {
-  if (!o || o.v !== 1 || o.app !== 'staff' || !Array.isArray(o.productos)) return toast('El respaldo no es válido', 'warn');
-  try {
-    const ops = [], cols = {productos:S.productos, ventas:S.ventas, usuarios:S.usuarios, retiros:S.retiros, canjes:S.canjes, gastos:S.gastos};
-    for (const col in cols) { const nuevos = o[col] || [], ids = new Set(nuevos.map(x => x.id)); cols[col].forEach(x => { if (!ids.has(x.id)) ops.push(['del', col, x.id]); }); }
-    Object.keys(S.costos).forEach(k => { if (!(o.costos || {})[k]) ops.push(['del', 'costos', k]); });
-    Object.keys(S.vadm).forEach(k => { if (!(o.ventasAdmin || {})[k]) ops.push(['del', 'ventasAdmin', k]); });
-    for (const p of o.productos) {
-      const cur = getP(p.id); let thumb = (cur && cur.thumb) || null;
-      if (!thumb) { try { const d = await getDoc(doc(db, 'media', p.id)); const f = d.exists() && (d.data().fotos || [])[0]; if (f) thumb = await comprimirSrc(f, 160, 0.6); } catch (e) {} }
-      const {id, ...rest} = p; ops.push(['set', 'productos', id, {...rest, thumb}]);
-    }
-    ['ventas', 'usuarios', 'retiros', 'canjes', 'gastos'].forEach(col => (o[col] || []).forEach(x => { const {id, ...rest} = x; ops.push(['set', col, id, rest]); }));
-    Object.entries(o.costos || {}).forEach(([k, v]) => ops.push(['set', 'costos', k, {costo:n(v)}]));
-    Object.entries(o.ventasAdmin || {}).forEach(([k, v]) => ops.push(['set', 'ventasAdmin', k, v]));
-    if (o.configAdmin) ops.push(['set', 'configAdmin', 'app', o.configAdmin]);
-    if (o.configPublica) ops.push(['set', 'configPublica', 'app', o.configPublica]);
-    for (let i = 0; i < ops.length; i += 400) {
-      const b = writeBatch(db);
-      ops.slice(i, i + 400).forEach(([t, col, id, data]) => { if (t === 'del') b.delete(doc(db, col, id)); else b.set(doc(db, col, id), data); });
-      await b.commit();
-    }
-    toast('Datos restaurados');
-  } catch (e) { err(e); }
-}
-function copiarTexto() {
-  const json = datosRespaldo();
-  const ov = sheet('Copiar respaldo', `<div class="block"><textarea id="t_x" readonly style="min-height:140px;font-family:monospace;font-size:12px"></textarea><div class="hint">Pégalo en WhatsApp, Notas o un correo para guardarlo.</div></div><button class="btn" id="t_ok">Copiar</button>`);
-  const t = ov.querySelector('#t_x'); t.value = json;
-  ov.querySelector('#t_ok').onclick = async () => {
-    try { await navigator.clipboard.writeText(json); toast('Respaldo copiado'); }
-    catch (e) { t.focus(); t.select(); try { document.execCommand('copy') ? toast('Respaldo copiado') : toast('Mantén presionado el texto para copiarlo', 'warn'); } catch (x) { toast('Mantén presionado el texto para copiarlo', 'warn'); } }
-  };
-}
-function restTexto() {
-  const ov = sheet('Restaurar desde texto', `<div class="block"><textarea id="t_x" style="min-height:140px;font-family:monospace;font-size:12px" placeholder="Pega aquí el texto del respaldo"></textarea></div><button class="btn" id="t_ok">Restaurar</button>`);
-  ov.querySelector('#t_ok').onclick = async () => {
-    let o; try { o = JSON.parse(ov.querySelector('#t_x').value); } catch (e) { return toast('El texto no es un respaldo válido', 'warn'); }
-    if (!await confirmar('¿Restaurar este respaldo?', 'Los datos actuales serán reemplazados por los del respaldo.')) return;
-    ov.remove(); await restaurar(o);
-  };
-}
-
-/* ---------- personal ---------- */
-function nuevoStaff() {
-  const ov = sheet('Agregar vendedor', `<div class="block"><label>Nombre *</label><input id="s_n"><label>Teléfono</label><input id="s_t" type="tel"><label>Correo *</label><input id="s_e" type="email"><label>Contraseña temporal * (mínimo 6)</label><input id="s_p"><div class="hint">Pásale estos datos al vendedor. Luego puede cambiar su contraseña en Perfil.</div></div><button class="btn" id="s_ok">Crear cuenta</button>`);
-  const q = s => ov.querySelector(s);
-  q('#s_ok').onclick = async () => {
-    const nom = q('#s_n').value.trim(), email = q('#s_e').value.trim().toLowerCase(), pass = q('#s_p').value;
-    if (!nom || !email) return toast('Falta nombre o correo', 'warn');
-    if (pass.length < 6) return toast('La contraseña debe tener 6 o más caracteres', 'warn');
-    if (ADMINS[email]) return toast('Ese correo es de una administradora', 'warn');
-    const btn = q('#s_ok'); btn.disabled = true; btn.textContent = 'Creando…';
-    let sec = null;
-    try {
-      sec = initializeApp(firebaseConfig, 'sec' + Date.now());
-      const sa = getAuth(sec), cred = await createUserWithEmailAndPassword(sa, email, pass);
-      await setDoc(doc(db, 'usuarios', cred.user.uid), {nombre:nom, tel:q('#s_t').value.trim(), email, activo:true, saldo:0, totalComision:0, creado:Date.now(), creadoPor:yo()});
-      await signOut(sa); ov.remove(); toast('Vendedor creado');
-    } catch (e) {
-      btn.disabled = false; btn.textContent = 'Crear cuenta';
-      toast(e.code === 'auth/email-already-in-use' ? 'Ese correo ya tiene cuenta' : e.code === 'auth/invalid-email' ? 'Correo no válido' : 'Error: ' + (e.message || e), 'warn');
-    } finally { if (sec) deleteApp(sec).catch(() => {}); }
-  };
-}
-function staffDet(id) {
-  const u = S.usuarios.find(x => x.id === id); if (!u) return;
-  const vs = S.ventas.filter(v => v.staffUid === id), apr = vs.filter(esVenta), rs = S.retiros.filter(r => r.staffUid === id);
-  const ov = sheet(u.nombre, `<div class="block">${row('Correo', esc(u.email))}${u.tel ? row('Teléfono', esc(u.tel)) : ''}${row('Estado', badge(u.activo !== false ? ['Activo', 'b-ok'] : ['Desactivado', 'b-bad']))}${row('Ventas aprobadas', apr.length)}${row('Total vendido', S_(sum(apr, v => v.precioFinal)))}${row('Saldo de comisión', '<b>' + S_(u.saldo) + '</b>')}${row('Comisión total generada', S_(u.totalComision))}</div>
-  <div class="block"><h3>Retiros</h3>${rs.map(r => row(fechaHora(r.creado), S_(r.monto) + ' ' + badge(r.estado === 'pagado' ? ['Pagado', 'b-ok'] : ['Solicitado', 'b-warn']))).join('') || '<div class="hint">Sin retiros.</div>'}</div>
-  <button class="btn sec" id="u_pw">Enviar correo para nueva contraseña</button><button class="btn ${u.activo !== false ? 'danger' : ''} mt" id="u_ac">${u.activo !== false ? 'Desactivar vendedor' : 'Reactivar vendedor'}</button>`, true);
-  const q = s => ov.querySelector(s);
-  q('[data-a="edit"]').onclick = () => {
-    ov.remove();
-    const e2 = sheet('Editar vendedor', `<div class="block"><label>Nombre</label><input id="e_n" value="${esc(u.nombre)}"><label>Teléfono</label><input id="e_t" value="${esc(u.tel || '')}"></div><button class="btn" id="e_ok">Guardar</button>`);
-    e2.querySelector('#e_ok').onclick = async () => { const nom = e2.querySelector('#e_n').value.trim(); if (!nom) return toast('Falta el nombre', 'warn'); try { await updateDoc(doc(db, 'usuarios', id), {nombre:nom, tel:e2.querySelector('#e_t').value.trim()}); e2.remove(); toast('Guardado'); } catch (e) { err(e); } };
-  };
-  q('#u_pw').onclick = async () => {
-    if (!await confirmar('¿Enviar correo?', 'Le llegará a ' + u.email + ' un enlace para crear una nueva contraseña.')) return;
-    try { await sendPasswordResetEmail(auth, u.email); toast('Correo enviado'); } catch (e) { err(e); }
-  };
-  q('#u_ac').onclick = async () => {
-    const act = u.activo !== false;
-    if (!await confirmar(act ? '¿Desactivar vendedor?' : '¿Reactivar vendedor?', act ? 'Ya no podrá entrar a la app. Su historial se conserva.' : 'Podrá volver a entrar con su correo.')) return;
-    try { await updateDoc(doc(db, 'usuarios', id), {activo:!act}); ov.remove(); toast(act ? 'Vendedor desactivado' : 'Vendedor reactivado'); } catch (e) { err(e); }
-  };
-}
-
-/* ---------- gastos ---------- */
-function formGasto(id) {
-  const g = id ? S.gastos.find(x => x.id === id) : null; let tipo = g ? (g.recurrente ? 'Mensual' : 'Una vez') : 'Mensual';
-  const cats = [...new Set([...CATS, ...S.gastos.map(x => x.categoria).filter(Boolean)])];
-  const ov = sheet(g ? 'Editar gasto' : 'Nuevo gasto', `<div class="block"><label>Categoría</label><input id="x_c" list="x_dl" value="${esc(g ? g.categoria : '')}" placeholder="Ej: Shopify"><datalist id="x_dl">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
-  <label>Concepto (opcional)</label><input id="x_k" value="${esc(g ? g.concepto : '')}"><label>Monto (S/) *</label><input id="x_m" type="number" inputmode="decimal" step="0.01" value="${g ? n(g.monto) : ''}">
-  <label>Tipo</label>${chipsHTML('x_t', ['Mensual', 'Una vez'], tipo)}<div id="x_fw" style="display:${tipo === 'Una vez' ? 'block' : 'none'}"><label>Fecha</label><input id="x_f" type="date" value="${esc(g && g.fecha ? g.fecha : hoy())}"></div></div>
-  <button class="btn" id="x_ok">Guardar</button>${g ? '<button class="btn danger mt" id="x_del">Eliminar gasto</button>' : ''}`);
-  const q = s => ov.querySelector(s);
-  chipsBind(ov, 'x_t', x => { tipo = x; q('#x_fw').style.display = x === 'Una vez' ? 'block' : 'none'; });
-  q('#x_ok').onclick = async () => {
-    const d = {categoria:q('#x_c').value.trim() || 'Otros', concepto:q('#x_k').value.trim(), monto:n(q('#x_m').value), recurrente:tipo === 'Mensual', fecha:tipo === 'Una vez' ? (q('#x_f').value || hoy()) : ''};
-    if (!d.monto) return toast('Falta el monto', 'warn');
-    try { if (g) await updateDoc(doc(db, 'gastos', id), d); else await addDoc(collection(db, 'gastos'), {...d, activo:true, creado:Date.now(), creadoPor:yo()}); ov.remove(); toast('Gasto guardado'); } catch (e) { err(e); }
-  };
-  const del = q('#x_del');
-  if (del) del.onclick = async () => { if (!await confirmar('¿Eliminar este gasto?')) return; try { await deleteDoc(doc(db, 'gastos', id)); ov.remove(); toast('Gasto eliminado'); } catch (e) { err(e); } };
-}
-function gastoDet(id) {
-  const g = S.gastos.find(x => x.id === id); if (!g) return;
-  const ov = sheet('Gasto', `<div class="block">${row('Categoría', esc(g.categoria))}${row('Concepto', esc(g.concepto || '—'))}${row('Monto', '<b>' + S_(g.monto) + '</b>')}${row('Tipo', g.recurrente ? 'Mensual' : 'Una vez · ' + fcorta(g.fecha))}${g.recurrente ? row('Estado', g.activo !== false ? 'Activo' : 'Pausado') : ''}</div>${g.recurrente ? `<button class="btn sec" id="x_pa">${g.activo !== false ? 'Pausar' : 'Reanudar'}</button>` : ''}`, true);
-  ov.querySelector('[data-a="edit"]').onclick = () => { ov.remove(); formGasto(id); };
-  const pa = ov.querySelector('#x_pa');
-  if (pa) pa.onclick = async () => { try { await updateDoc(doc(db, 'gastos', id), {activo:g.activo === false}); ov.remove(); toast(g.activo === false ? 'Reanudado' : 'Pausado'); } catch (e) { err(e); } };
-}
-
-/* =================== ACCIONES STAFF =================== */
-function sVentaForm(id, tipo) {
-  const p = getP(id); if (!p || p.estado !== 'disponible') return toast('Ese producto ya no está disponible', 'warn');
-  const esRes = tipo === 'reserva';
-  const ov = sheet(esRes ? 'Reservar producto' : 'Registrar venta', `<div class="block"><div style="font-weight:700">${esc(p.nombre)}</div><div class="hint">${esc(p.marca)} · Precio ${S_(p.precio)}</div></div>
-  <div class="block"><label>Precio de venta (S/) *</label><input id="w_p" type="number" inputmode="decimal" step="0.01" value="${n(p.precio)}"><div class="hint">No puede ser menor a ${S_(p.precio)}.</div>${esTramos() ? `<div class="row mt"><span>Tu comisión</span><b class="pos" id="w_cm">${S_(tramoDe(p.precio))}</b></div>` : ''}
-  ${esRes ? '<label>Adelanto recibido (S/)</label><input id="w_a" type="number" inputmode="decimal" step="0.01">' : ''}</div>
-  <div class="block"><h3>Cliente</h3><label>Nombre *</label><input id="w_cn"><label>Teléfono</label><input id="w_ct" type="tel"><label>Destino</label><input id="w_d" placeholder="Ej: Lima, Provincia, Arequipa…"><label>Nota (opcional)</label><textarea id="w_n"></textarea></div>
-  <button class="btn" id="w_ok">${esRes ? 'Enviar reserva' : 'Enviar venta'}</button><div class="hint" style="text-align:center">Quedará pendiente hasta que la administración la apruebe.</div>`);
-  const q = s => ov.querySelector(s);
-  ov.addEventListener('input', () => { const cm = q('#w_cm'); if (cm) cm.textContent = S_(tramoDe(n(q('#w_p').value))); });
-  q('#w_ok').onclick = async () => {
-    const precio = n(q('#w_p').value), cn = q('#w_cn').value.trim();
-    if (precio < n(p.precio)) return toast('El precio no puede ser menor a ' + S_(p.precio), 'warn');
-    if (!cn) return toast('Falta el nombre del cliente', 'warn');
-    const fresco = getP(id); if (!fresco || fresco.estado !== 'disponible') return toast('Ese producto ya no está disponible', 'warn');
-    if (!await confirmar('¿Estás seguro?', (esRes ? 'Se enviará la reserva' : 'Se enviará la venta') + ' por ' + S_(precio) + '.')) return;
-    try {
-      const b = writeBatch(db), ref = doc(collection(db, 'ventas'));
-      b.set(ref, {productoId:id, productoNombre:p.nombre, marca:p.marca, thumb:p.thumb || null, staffUid:auth.currentUser.uid, staffNombre:S.me.nombre, tipo, precio, adelanto:esRes ? n(q('#w_a').value) : 0, cliente:{nombre:cn, tel:q('#w_ct').value.trim()}, destino:q('#w_d').value.trim(), nota:q('#w_n').value.trim(), estado:'pendiente', creado:Date.now()});
-      b.update(doc(db, 'productos', id), {estado:'proceso'});
-      await b.commit(); ov.remove(); toast('Enviada para aprobación');
-    } catch (e) { err(e); }
-  };
-}
-function sReportar(id) {
-  const v = getV(id);
-  const ov = sheet('Reportar problema', `<div class="block"><div style="font-weight:700">${esc(v.productoNombre)}</div><label>¿Qué no cuadra?</label><textarea id="k_t" placeholder="Ej: el precio fue S/ 280, no S/ 250"></textarea></div><button class="btn" id="k_ok">Enviar reporte</button>`);
-  ov.querySelector('#k_ok').onclick = async () => {
-    const t = ov.querySelector('#k_t').value.trim(); if (!t) return toast('Escribe el problema', 'warn');
-    try { await updateDoc(doc(db, 'ventas', id), {reporte:{texto:t, fecha:Date.now(), resuelto:false}}); ov.remove(); toast('Reporte enviado'); } catch (e) { err(e); }
-  };
-}
-function sRetiro() {
-  const saldo = n(S.me.saldo), incl = S.ventas.filter(v => v.estado === 'aprobada' && v.comisionada && !v.retiroId);
-  const ov = sheet('Solicitar retiro', `<div class="block"><div class="big">${S_(saldo)}</div><div class="hint">Revisa que estas ventas sean correctas:</div></div><div class="block">${incl.map(v => row(esc(v.productoNombre) + '<div class="hint">' + fechaHora(v.aprobadoEn || v.creado) + ' · ' + esc((v.cliente && v.cliente.nombre) || '') + '</div>', S_(v.precioFinal))).join('')}</div>
-  <label class="pick"><input type="checkbox" id="z_c"> Confirmo que estas ventas son correctas y estoy conforme.</label><button class="btn mt" id="z_ok">Solicitar retiro</button>`);
-  ov.querySelector('#z_ok').onclick = async () => {
-    if (!ov.querySelector('#z_c').checked) return toast('Marca la casilla de confirmación', 'warn');
-    if (!await confirmar('¿Solicitar retiro?', 'Se pedirá el pago de ' + S_(saldo) + '.')) return;
-    try { await addDoc(collection(db, 'retiros'), {staffUid:auth.currentUser.uid, staffNombre:S.me.nombre, monto:saldo, ventas:incl.map(v => v.id), estado:'solicitado', confirmado:true, creado:Date.now()}); ov.remove(); toast('Retiro solicitado'); } catch (e) { err(e); }
-  };
-}
-function sCanje() {
-  const saldo = n(S.me.saldo), bono = n(S.cfgP.bonoCanje), valor = saldo * (1 + bono / 100);
-  const disp = S.productos.filter(p => p.estado === 'disponible');
-  const ov = sheet('Canjear por producto', `<div class="block">${row('Tu saldo', S_(saldo))}${bono ? row('Bono por canje', '+' + bono + ' %') : ''}${row('<b>Tu saldo vale en productos</b>', '<b>' + S_(valor) + '</b>')}</div>
-  <div class="hint" style="margin:0 0 8px">Elige el producto:</div>${disp.map(p => `<div class="card" data-pid="${p.id}">${thumb(p)}<div class="cinfo"><div class="t">${esc(p.nombre)}</div><div class="s">${esc(p.marca)}</div><div class="nums"><span>Precio<b>${S_(p.precio)}</b></span><span>${valor >= n(p.precio) ? 'Te cuesta' : 'Pagas aparte'}<b>${valor >= n(p.precio) ? 'S/ 0.00' : S_(n(p.precio) - valor)}</b></span></div></div></div>`).join('') || '<div class="empty">No hay productos disponibles.</div>'}`);
-  ov.querySelector('.body').addEventListener('click', e => {
-    const card = e.target.closest('[data-pid]'); if (!card) return;
-    const p = getP(card.dataset.pid); if (!p) return;
-    const P = n(p.precio), cubre = valor >= P, usado = cubre ? Math.round(P / (1 + bono / 100) * 100) / 100 : saldo, dif = cubre ? 0 : Math.round((P - valor) * 100) / 100;
-    const incl = S.ventas.filter(v => v.estado === 'aprobada' && v.comisionada && !v.retiroId);
-    ov.remove();
-    const o2 = sheet('Confirmar canje', `<div class="block"><div style="font-weight:700">${esc(p.nombre)}</div>${row('Precio', S_(P))}${row('Saldo que usas', S_(usado))}${bono ? row('Bono (' + bono + ' %)', S_(P - dif - usado)) : ''}${row('Diferencia a pagar', '<b>' + S_(dif) + '</b>')}${row('Saldo que te queda', S_(saldo - usado))}</div>
-    <div class="block"><h3>Ventas de tu saldo</h3>${incl.map(v => row(esc(v.productoNombre) + '<div class="hint">' + fechaHora(v.aprobadoEn || v.creado) + '</div>', S_(v.precioFinal))).join('') || '<div class="hint">—</div>'}</div>
-    <label class="pick"><input type="checkbox" id="z_c"> Confirmo que mis ventas son correctas y estoy conforme.</label><button class="btn mt" id="z_ok">Solicitar canje</button><div class="hint" style="text-align:center">Quedará pendiente hasta que la administración lo apruebe.</div>`);
-    o2.querySelector('#z_ok').onclick = async () => {
-      if (!o2.querySelector('#z_c').checked) return toast('Marca la casilla de confirmación', 'warn');
-      const fresco = getP(p.id); if (!fresco || fresco.estado !== 'disponible') return toast('Ese producto ya no está disponible', 'warn');
-      if (!await confirmar('¿Solicitar canje?', 'Usarás ' + S_(usado) + ' de tu saldo' + (dif ? ' y pagarás ' + S_(dif) : '') + '.')) return;
-      try {
-        const b = writeBatch(db), ref = doc(collection(db, 'canjes'));
-        b.set(ref, {staffUid:auth.currentUser.uid, staffNombre:S.me.nombre, productoId:p.id, productoNombre:p.nombre, thumb:p.thumb || null, precio:P, saldoUsado:usado, bono, valorSaldo:valor, diferencia:dif, ventas:incl.map(v => v.id), estado:'solicitado', confirmado:true, creado:Date.now()});
-        b.update(doc(db, 'productos', p.id), {estado:'proceso'});
-        await b.commit(); o2.remove(); toast('Canje solicitado');
-      } catch (e2) { err(e2); }
-    };
-  });
-}
-
-/* =================== ACCIONES =================== */
-const ACT = {
-  tab: (id, v) => { S.tab = v; S.view = null; S.fil = 'todos'; render(); },
-  fil: (id, v) => { S.fil = v; render(); },
-  view: (id, v) => { S.view = v || null; S.edCom = null; if (v === 'backup') { S.respaldos = null; cargarRespaldos(); } render(); window.scrollTo(0, 0); },
-  nuevoProd: () => formProd(),
-  prodDet: id => verProducto(id, true),
-  verProd: id => verProducto(id, false),
-  revisar: id => aprobarForm(getV(id)),
-  retiro: id => retiroDet(id),
-  reporte: id => reporteResp(id),
-  ventaDet: id => ventaDet(id),
-  nuevoStaff: () => nuevoStaff(),
-  staffDet: id => staffDet(id),
-  nuevoGasto: () => formGasto(),
-  gastoDet: id => gastoDet(id),
-  guardarCom: async () => {
-    const E = S.edCom || {modo:'tramos', tramos:tramosOrd()};
-    const pctEl = $('#c_pct'), pct = pctEl ? n(pctEl.value) : n(S.cfgA.pct), min = n($('#c_min').value), mc = n($('#c_mc').value), bc = n($('#c_bc').value);
-    if (pct < 0 || pct > 100 || bc < 0 || bc > 100) return toast('Porcentaje no válido', 'warn');
-    const ts = tramosOrd(E.tramos);
-    if (E.modo === 'tramos') {
-      if (!ts.length) return toast('Agrega al menos un tramo', 'warn');
-      if (ts.some(t => t.min < 0 || t.monto < 0)) return toast('Revisa los montos de los tramos', 'warn');
-      if (new Set(ts.map(t => t.min)).size !== ts.length) return toast('Hay dos tramos con el mismo "Desde"', 'warn');
-    }
-    const resumen = E.modo === 'tramos' ? 'Comisión fija: ' + ts.map((t, i) => rangoTxt(ts, i) + ' → ' + S_(t.monto)).join(' · ') : 'Comisión ' + pct + ' % de la ganancia';
-    if (!await confirmar('¿Guardar cambios?', resumen + ' · Retiro mínimo ' + S_(min) + ' · Canje mínimo ' + S_(mc) + ' · Bono canje ' + bc + ' %.')) return;
-    try {
-      await setDoc(doc(db, 'configAdmin', 'app'), {pct}, {merge:true});
-      await setDoc(doc(db, 'configPublica', 'app'), {minRetiro:min, minCanje:mc, bonoCanje:bc, modoCom:E.modo, tramos:ts}, {merge:true});
-      S.edCom = null; toast('Guardado');
-    } catch (e) { err(e); }
-  },
-  comModo: (id, v) => { if (S.edCom) { S.edCom.modo = v; render(); } },
-  addTramo: () => { const t = S.edCom.tramos, u = t[t.length - 1] || {min:0, monto:0}; t.push({min:n(u.min) + 100, monto:n(u.monto) + 10}); render(); },
-  delTramo: (id, v) => { S.edCom.tramos.splice(+v, 1); render(); },
-  navpad: (id, v) => { try { localStorage.setItem(NAVKEY, v); } catch (e) {} ajustarPantalla(); render(); toast('Barra ajustada'); },
-  addCuenta: async () => {
-    const c = $('#nuevaCuenta').value.trim(); if (!c) return toast('Escribe el nombre de la cuenta', 'warn');
-    try { await setDoc(doc(db, 'configAdmin', 'app'), {cuentas:[...(S.cfgA.cuentas || []), c]}, {merge:true}); toast('Cuenta agregada'); } catch (e) { err(e); }
-  },
-  delCuenta: async (id, v) => {
-    const cs = [...(S.cfgA.cuentas || [])]; if (!await confirmar('¿Quitar la cuenta "' + cs[+v] + '"?')) return;
-    cs.splice(+v, 1); try { await setDoc(doc(db, 'configAdmin', 'app'), {cuentas:cs}, {merge:true}); toast('Cuenta quitada'); } catch (e) { err(e); }
-  },
-  sVender: id => sVentaForm(id, 'venta'),
-  sReservar: id => sVentaForm(id, 'reserva'),
-  sReportar: id => sReportar(id),
-  sRetiro: () => sRetiro(),
-  sCanje: () => sCanje(),
-  canje: id => canjeDet(id),
-  hacerCopia: () => hacerCopia(),
-  copiarTexto: () => copiarTexto(),
-  restTexto: () => restTexto(),
-  restCopia: async id => {
-    if (!await confirmar('¿Restaurar esta copia?', 'Los datos actuales serán reemplazados por los de esta copia.')) return;
-    try { const d = await getDoc(doc(db, 'respaldosData', id)); if (!d.exists()) return toast('No se encontró la copia', 'warn'); await restaurar(JSON.parse(d.data().data)); } catch (e) { err(e); }
-  },
-  borrarCopia: async id => {
-    if (!await confirmar('¿Eliminar esta copia?')) return;
-    try { const b = writeBatch(db); b.delete(doc(db, 'respaldos', id)); b.delete(doc(db, 'respaldosData', id)); await b.commit(); toast('Copia eliminada'); cargarRespaldos(); } catch (e) { err(e); }
-  },
-  cambiarPass: async () => {
-    const a = $('#np1').value, b = $('#np2').value;
-    if (a.length < 6) return toast('Mínimo 6 caracteres', 'warn');
-    if (a !== b) return toast('Las contraseñas no coinciden', 'warn');
-    try { await updatePassword(auth.currentUser, a); toast('Contraseña cambiada'); $('#np1').value = ''; $('#np2').value = ''; }
-    catch (e) { toast(e.code === 'auth/requires-recent-login' ? 'Cierra sesión, vuelve a entrar e inténtalo de nuevo' : 'Error: ' + (e.message || e), 'warn'); }
-  },
-  logout: async () => { if (await confirmar('¿Cerrar sesión?')) signOut(auth); }
-};
-$('#view').addEventListener('click', e => {
-  const el = e.target.closest('[data-act]'); if (!el) return;
-  const f = ACT[el.dataset.act]; if (f) Promise.resolve(f(el.dataset.id, el.dataset.v)).catch(() => {});
-});
-$('#view').addEventListener('input', e => {
-  if (e.target.id === 'q') { S.q = e.target.value; render(); }
-  if (e.target.id === 'simPct') { $('#simBox').innerHTML = simHTML(e.target.value); }
-  if (e.target.dataset && e.target.dataset.tr !== undefined && S.edCom) { const t = S.edCom.tramos[+e.target.dataset.tr]; if (t) t[e.target.dataset.f] = n(e.target.value); }
-});
-
-/* ---------- botón atrás del celular ---------- */
-let guardia = false, salir = 0;
-const ponerGuardia = () => { if (!guardia) { history.pushState({g:1}, ''); guardia = true; } };
-ponerGuardia();
-document.addEventListener('click', ponerGuardia, true);
-window.addEventListener('popstate', () => {
-  guardia = false;
-  if (!S.rol) return;
-  const inicio = S.rol === 'admin' ? 'panel' : 'catalogo';
-  const ovs = document.querySelectorAll('.ov');
-  if (ovs.length) {
-    const top = ovs[ovs.length - 1], no = top.querySelector('[data-r="0"]');
-    no ? no.click() : top.remove();
-  } else if (S.view) {
-    S.view = null; render(); window.scrollTo(0, 0);
-  } else if (S.tab !== inicio) {
-    S.tab = inicio; S.view = null; S.q = ''; S.fil = 'todos'; render(); window.scrollTo(0, 0);
-  } else {
-    if (Date.now() - salir < 2000) { history.back(); return; }
-    salir = Date.now(); toast('Presiona atrás otra vez para salir', 'warn');
-  }
-  ponerGuardia();
-});
-</script>
+import{initializeApp,deleteApp}from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,createUserWithEmailAndPassword,sendPasswordResetEmail,updatePassword}from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";import{getFirestore,initializeFirestore,persistentLocalCache,persistentSingleTabManager,collection,doc,onSnapshot,addDoc,setDoc,updateDoc,deleteDoc,getDoc,getDocs,writeBatch,query,where,increment}from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";const firebaseConfig={apiKey:"AIzaSyCqgW_YAdlg3YjgwZY6lVHw0oekOjx5YrU",authDomain:"vanta-staff.firebaseapp.com",projectId:"vanta-staff",storageBucket:"vanta-staff.firebasestorage.app",messagingSenderId:"580415441042",appId:"1:580415441042:web:9c5fe411307691b943be4b"};const fb=initializeApp(firebaseConfig);const auth=getAuth(fb);let db;try{db=initializeFirestore(fb,{localCache:persistentLocalCache({tabManager:persistentSingleTabManager()})});}catch(e){db=getFirestore(fb);}const ADMINS={'vantaperushop@gmail.com':'Anderson','milici.18.11@gmail.com':'Milagros'};const PAGOS=['Yape','Plin','Transferencia','Efectivo','Tarjeta','Contraentrega'];const CATS=['Shopify','Paquetería','Stickers','Publicidad','Envíos y transporte'];const PEST={disponible:['Disponible','b-ok'],proceso:['En proceso','b-warn'],reservado:['Reservado','b-purple'],vendido:['Vendido','b-dark']};const ENV=['Por enviar','En ruta','Entregado'];const EMPRESAS=['','Shalom','Olva','Marvisur','Courier Lima','Otro'];const VEST={pendiente:['Pendiente','b-warn'],aprobada:['Aprobada','b-ok'],reservada:['Reserva aprobada','b-purple'],rechazada:['Rechazada','b-bad'],anulada:['Anulada','b-bad'],cancelada:['Cancelada','b-bad']};const CEST={solicitado:['Solicitado','b-warn'],aprobado:['Aprobado','b-ok'],rechazado:['Rechazado','b-bad']};const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const n=v=>{const x=parseFloat(String(v??'').replace(',','.'));return isNaN(x)?0:x;};const fmt=v=>(Math.round(n(v)*100) / 100).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});const S_=v=>'S/ '+fmt(v);const pad=x=>String(x).padStart(2,'0');const fstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());const hoy=()=>fstr(new Date());const hace=dias=>fstr(new Date(Date.now()-dias*86400000));const mesActual=()=>hoy().slice(0,7);const fechaHora=t=>{if(!t)return '—';const d=new Date(t);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes());};const fcorta=f=>f?f.slice(8,10)+'/'+f.slice(5,7)+'/'+f.slice(0,4):'—';const sum=(arr,f)=>arr.reduce((a,x)=>a+n(f(x)),0);const row=(a,b)=>`<div class="row"><span>${a}</span><span>${b}</span></div>`;const gHtml=g=>`<b class="${g>=0?'pos':'neg'}">${S_(g)}</b>`;const badge=([t,c])=>`<span class="badge ${c}">${t}</span>`;const arr=s=>s.docs.map(d=>({id:d.id,...d.data()}));const byCreado=(a,b)=>(b.creado||0)-(a.creado||0);const yo=()=>(auth.currentUser&&auth.currentUser.email)||'';const nombre=e=>ADMINS[e]||(S.usuarios.find(u=>u.email===e)||{}).nombre||(e?e.split('@')[0]:'—');const ICON={pencil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',dots:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>'};const TRAMOS_BASE=[{min:0,monto:10},{min:200,monto:15},{min:300,monto:25},{min:400,monto:35}];const tramosOrd=(lista=S.cfgP.tramos)=>[...(lista||[])].map(t=>({min:n(t.min),monto:n(t.monto)})).sort((a,b)=>a.min-b.min);const tramoDe=precio=>{let m=0;tramosOrd().forEach(t=>{if(n(precio)>=t.min)m=t.monto;});return m;};const esTramos=()=>S.cfgP.modoCom!=='pct';const comDe=(precio,gan)=>esTramos()?Math.min(tramoDe(precio),Math.max(0,n(gan))):Math.max(0,n(gan))*n(S.cfgA.pct) / 100;const comTxt=()=>esTramos()?'monto fijo':n(S.cfgA.pct)+' %';const rangoTxt=(ts,i)=>ts[i+1]?S_(ts[i].min)+' a '+S_(ts[i+1].min-0.01):S_(ts[i].min)+' a más';const NAVKEY='vs_navpad';const leerPref=()=>{try{return localStorage.getItem(NAVKEY)||'auto';}catch(e){return 'auto';}};function ajustarPantalla(){const pref=leerPref(),ih=window.innerHeight,sh=(window.screen&&screen.height)||0;let pad=0;if(pref==='si')pad=48;else if(pref==='auto'&&sh&&sh-ih<40)pad=48;const r=document.documentElement.style;r.setProperty('--navpad',pad+'px');r.setProperty('--vh',(ih / 100)+'px');}window.addEventListener('resize',ajustarPantalla);window.addEventListener('orientationchange',()=>setTimeout(ajustarPantalla,300));ajustarPantalla();const barraHTML=()=>`<div class="block"><h3>Barra de abajo</h3><div class="hint" style="margin:0 0 8px">Si los botones del celular tapan la barra, elige "Con espacio". Si queda un hueco blanco abajo, elige "Sin espacio".</div><div class="chips">${[['auto','Automático'],['si','Con espacio'],['no','Sin espacio']].map(([k,l])=>`<button class="chip ${leerPref()===k?'on':''}" data-act="navpad" data-v="${k}">${l}</button>`).join('')}</div></div>`;const S={rol:null,me:null,productos:[],costos:{},ventas:[],vadm:{},usuarios:[],retiros:[],canjes:[],gastos:[],respaldos:null,cargando:true,cfgA:{pct:0,cuentas:['Yape','Plin','BCP']},cfgP:{minRetiro:70,minCanje:70,bonoCanje:0,modoCom:'tramos',tramos:TRAMOS_BASE},edCom:null,tab:'',view:null,q:'',fil:'todos',unsub:[]};let tt;function toast(msg,type='ok'){const t=$('#toast');t.textContent=msg;t.className=type+' show';clearTimeout(tt);tt=setTimeout(()=>{t.className=type;},1000);}const err=e=>{console.error(e);toast(e&&e.code==='permission-denied'?'Sin permiso en Firebase (revisa las reglas)':'Error: '+((e&&e.message)||e),'warn');};function confirmar(msg,sub=''){return new Promise(res=>{const ov=document.createElement('div');ov.className='ov ovc';ov.innerHTML=`<div class="cbox"><p>${esc(msg)}</p><div class="sub">${esc(sub)}</div><div class="actions"><button class="btn ghost" data-r="0">No</button><button class="btn" data-r="1">Sí</button></div></div>`;ov.onclick=e=>{const r=e.target.dataset.r;if(r!==undefined){ov.remove();res(r==='1');}};document.body.appendChild(ov);});}function sheet(title,html,pencil=false){const ov=document.createElement('div');ov.className='ov';ov.innerHTML=`<div class="sheet"><div class="top"><h2>${esc(title)}</h2><div style="display:flex;gap:8px">${pencil?'<button class="pencil" data-a="edit">'+ICON.pencil+'</button>':''}<button class="x" data-a="close">✕</button></div></div><div class="body">${html}</div></div>`;ov.addEventListener('click',e=>{if(e.target.closest('[data-a="close"]'))ov.remove();});$('#modals').appendChild(ov);return ov;}const chipsHTML=(id,opts,sel)=>`<div class="chips" id="${id}">${opts.map(o=>`<button class="chip ${o===sel?'on':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;function chipsBind(ov,id,cb){ov.querySelector('#'+id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;ov.querySelectorAll('#'+id+' .chip').forEach(c=>c.classList.toggle('on',c===b));cb(b.dataset.v);};}function comprimirSrc(src,max,q,maxLen=280000){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{try{const s=Math.min(1,max / Math.max(img.width,img.height));let w=Math.round(img.width*s),h=Math.round(img.height*s),d='',tries=0;const c=document.createElement('canvas'),x=c.getContext('2d');do{c.width=w;c.height=h;x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);d=c.toDataURL('image/jpeg',q);w=Math.round(w*0.8);h=Math.round(h*0.8);tries++;}while(d.length>maxLen&&tries<6);res(d);}catch(e){rej(e);}};img.onerror=()=>rej('img');img.src=src;});}function comprimir(file,max,q,maxLen){let url=null;try{url=URL.createObjectURL(file);}catch(e){}if(url)return comprimirSrc(url,max,q,maxLen).finally(()=>URL.revokeObjectURL(url));return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>comprimirSrc(r.result,max,q,maxLen).then(res,rej);r.onerror=()=>rej('read');r.readAsDataURL(file);});}const getP=id=>S.productos.find(p=>p.id===id);const getV=id=>S.ventas.find(v=>v.id===id);const costoDe=id=>n(S.costos[id]);const A=v=>S.vadm[v.id]||{};const pagado=a=>sum(a.pagos||[],p=>p.monto);const resta=a=>Math.max(0,n(a.total)-pagado(a));const activa=v=>v.estado==='aprobada'||v.estado==='reservada';const vencido=a=>resta(a)>0&&a.compromiso&&a.compromiso<hoy();const thumb=p=>`<div class="thumb" style="${p&&p.thumb?'background-image:url('+p.thumb+')':''}">${p&&p.thumb?'':'Sin foto'}</div>`;function gastosMes(){const rec=sum(S.gastos.filter(g=>g.recurrente&&g.activo!==false),g=>g.monto);const pun=sum(S.gastos.filter(g=>!g.recurrente&&String(g.fecha||'')>=hace(30)),g=>g.monto);return{rec,pun,total:rec+pun};}const esVenta=v=>v.estado==='aprobada'&&v.tipo!=='canje';function mesesDesde(t){if(!t)return 1;const d=new Date(t),h=new Date();return Math.max(1,(h.getFullYear()-d.getFullYear())*12+h.getMonth()-d.getMonth()+1);}function neto(mes){const ok=v=>v.estado==='aprobada'&&(!mes||String(A(v).fechaVenta||'').startsWith(mes));const vs=S.ventas.filter(ok),G=sum(vs,v=>A(v).ganancia);const pag=sum(vs.filter(v=>v.retiroId),v=>A(v).comision),porPag=sum(vs.filter(v=>!v.retiroId),v=>A(v).comision),C=pag+porPag;const gas=mes?sum(S.gastos.filter(g=>g.recurrente&&g.activo!==false),g=>g.monto)+sum(S.gastos.filter(g=>!g.recurrente&&String(g.fecha||'').startsWith(mes)),g=>g.monto):sum(S.gastos.filter(g=>g.recurrente),g=>n(g.monto)*mesesDesde(g.creado))+sum(S.gastos.filter(g=>!g.recurrente),g=>g.monto);return{n:vs.length,G,pag,porPag,C,gas,neto:G-C-gas,pct:G>0?C / G*100:0};}let rkKey='';function actualizarRanking(){if(S.rol!=='admin'||S.cargando||!S.usuarios.length)return;const mes=mesActual(),t={};S.ventas.filter(v=>esVenta(v)&&v.staffUid&&String(A(v).fechaVenta||'').startsWith(mes)).forEach(v=>{t[v.staffUid]=(t[v.staffUid]||0)+n(v.precioFinal);});const orden=Object.entries(t).sort((a,b)=>b[1]-a[1]),pos={};orden.forEach(([uid],i)=>{pos[uid]=i+1;});const rk={mes,pos,total:S.usuarios.filter(u=>u.activo!==false).length},key=JSON.stringify(rk);if(key===rkKey||key===JSON.stringify(S.cfgP.ranking||{})){rkKey=key;return;}rkKey=key;setDoc(doc(db,'configPublica','app'),{ranking:rk},{merge:true}).catch(()=>{});}const netoHTML=x=>`${row('Ganancia de ventas ('+x.n+')',S_(x.G))}${row('− Comisiones pagadas',S_(x.pag))}${row('− Comisiones por pagar',S_(x.porPag))}${row('− Gastos',S_(x.gas))}${row('<b>Ganancia neta real</b>',gHtml(x.neto))}${row('% efectivo en comisiones',x.pct.toFixed(1)+' % de tu ganancia')}`;$('#l_b').onclick=async()=>{const e=$('#l_e').value.trim(),p=$('#l_p').value;if(!e||!p)return toast('Escribe correo y contraseña','warn');try{await signInWithEmailAndPassword(auth,e,p);}catch(x){toast('Correo o contraseña incorrectos','warn');}};function limpiar(){S.unsub.forEach(f=>f());S.unsub=[];S.productos=[];S.ventas=[];S.retiros=[];S.usuarios=[];S.vadm={};S.costos={};S.gastos=[];S.canjes=[];S.me=null;S.view=null;S.cargando=true;}onAuthStateChanged(auth,async u=>{limpiar();if(!u){S.rol=null;$('#app').style.display='none';$('#login').style.display='block';return;}if(ADMINS[u.email]){S.rol='admin';S.tab='panel';iniciarAdmin();}else{try{const d=await getDoc(doc(db,'usuarios',u.uid));if(!d.exists()||d.data().activo===false){toast('Tu cuenta no está activa','warn');await signOut(auth);return;}S.me={id:d.id,...d.data()};S.rol='staff';S.tab='catalogo';iniciarStaff();}catch(e){err(e);await signOut(auth);return;}}$('#login').style.display='none';$('#app').style.display='block';$('#who').textContent=S.rol==='admin'?ADMINS[u.email]+' · Admin':S.me.nombre;render();});let rqT;const rq=()=>{clearTimeout(rqT);rqT=setTimeout(render,40);};const sub=(ref,fn)=>S.unsub.push(onSnapshot(ref,x=>{fn(x);rq();},err));function iniciarAdmin(){sub(collection(db,'productos'),s=>{S.productos=arr(s).sort(byCreado);S.cargando=false;});sub(collection(db,'costos'),s=>{S.costos={};s.docs.forEach(d=>{S.costos[d.id]=n(d.data().costo);});});sub(collection(db,'ventas'),s=>{S.ventas=arr(s).sort(byCreado);});sub(collection(db,'ventasAdmin'),s=>{S.vadm={};s.docs.forEach(d=>{S.vadm[d.id]=d.data();});});sub(collection(db,'usuarios'),s=>{S.usuarios=arr(s).sort((a,b)=>String(a.nombre).localeCompare(String(b.nombre)));});sub(collection(db,'retiros'),s=>{S.retiros=arr(s).sort(byCreado);});sub(collection(db,'gastos'),s=>{S.gastos=arr(s).sort(byCreado);});sub(collection(db,'canjes'),s=>{S.canjes=arr(s).sort(byCreado);});sub(doc(db,'configAdmin','app'),d=>{if(d.exists())S.cfgA={...S.cfgA,...d.data()};});sub(doc(db,'configPublica','app'),d=>{if(d.exists())S.cfgP={...S.cfgP,...d.data()};});}function iniciarStaff(){const uid=auth.currentUser.uid;sub(collection(db,'productos'),s=>{S.productos=arr(s).sort(byCreado);S.cargando=false;});sub(query(collection(db,'ventas'),where('staffUid','==',uid)),s=>{S.ventas=arr(s).sort(byCreado);});sub(query(collection(db,'retiros'),where('staffUid','==',uid)),s=>{S.retiros=arr(s).sort(byCreado);});sub(query(collection(db,'canjes'),where('staffUid','==',uid)),s=>{S.canjes=arr(s).sort(byCreado);});sub(doc(db,'usuarios',uid),d=>{if(!d.exists()||d.data().activo===false){toast('Tu cuenta fue desactivada','warn');signOut(auth);return;}S.me={id:d.id,...d.data()};});sub(doc(db,'configPublica','app'),d=>{if(d.exists())S.cfgP={...S.cfgP,...d.data()};});}function navItems(){if(S.rol==='admin'){const pend=S.ventas.filter(v=>v.estado==='pendiente').length+S.retiros.filter(r=>r.estado==='solicitado').length+S.ventas.filter(v=>v.reporte&&!v.reporte.resuelto).length+S.canjes.filter(c=>c.estado==='solicitado').length;return[['panel','Panel',ICON.home],['aprobar','Aprobar',ICON.check,pend],['productos','Productos',ICON.tag],['cobros','Cobros',ICON.cash],['mas','Más',ICON.dots]];}return[['catalogo','Catálogo',ICON.tag],['misventas','Mis ventas',ICON.list],['saldo','Mi saldo',ICON.cash],['perfil','Perfil',ICON.user]];}$('#nav').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=b.dataset.t;S.view=null;S.edCom=null;S.q='';S.fil='todos';render();window.scrollTo(0,0);};function render(){if(!S.rol)return;$('#nav').innerHTML=navItems().map(([k,l,i,c])=>`<button data-t="${k}" class="${S.tab===k?'on':''}">${i}<span>${l}</span>${c?'<span class="dot">'+c+'</span>':''}</button>`).join('');const ae=document.activeElement,keep=ae&&ae.id==='q'?ae.selectionStart:null;const V={panel:vPanel,aprobar:vAprobar,productos:vProductos,cobros:vCobros,mas:vMas,catalogo:vCatalogo,misventas:vMisVentas,saldo:vSaldo,perfil:vPerfil};actualizarRanking();$('#view').innerHTML=S.cargando?'<div class="empty">Cargando…</div>':(V[S.tab]||(()=>''))();if(keep!==null){const q=$('#q');if(q){q.focus();try{q.setSelectionRange(keep,keep);}catch(x){}}}}const buscador=ph=>`<input class="search" id="q" placeholder="${ph}" value="${esc(S.q)}">`;const filtroQ=(list,f)=>{const q=S.q.toLowerCase().trim();return q?list.filter(x=>f(x).toLowerCase().includes(q)):list;};const filChips=opts=>`<div class="chips">${opts.map(([k,l])=>`<button class="chip ${S.fil===k?'on':''}" data-act="fil" data-v="${k}">${l}</button>`).join('')}</div>`;function vPanel(){const mes=mesActual(),apr=S.ventas.filter(v=>v.estado==='aprobada'),delMes=apr.filter(v=>String(A(v).fechaVenta||'').startsWith(mes));const act=S.ventas.filter(activa),porCobrar=sum(act,v=>resta(A(v))),venc=act.filter(v=>vencido(A(v)));const cuentas={};act.concat(apr).filter((v,i,a)=>a.indexOf(v)===i).forEach(v=>(A(v).pagos||[]).forEach(p=>{if(p.metodo!=='Canje'&&String(p.fecha).startsWith(mes))cuentas[p.cuenta||'—']=(cuentas[p.cuenta||'—']||0)+n(p.monto);}));const rk={};delMes.filter(v=>v.tipo!=='canje').forEach(v=>{const k=v.staffNombre||'Directa';rk[k]=rk[k]||{c:0,t:0};rk[k].c++;rk[k].t+=n(v.precioFinal);});const pend=S.ventas.filter(v=>v.estado==='pendiente').length,ret=S.retiros.filter(r=>r.estado==='solicitado').length,cj=S.canjes.filter(c=>c.estado==='solicitado').length;const porEnviar=S.ventas.filter(v=>activa(v)&&A(v).envioEstado&&A(v).envioEstado!=='Entregado').length;return `${pend||ret||cj?`<div class="block" data-act="tab" data-v="aprobar"><h3>Por revisar</h3>${row('Ventas pendientes','<b>'+pend+'</b>')}${row('Retiros solicitados','<b>'+ret+'</b>')}${row('Canjes solicitados','<b>'+cj+'</b>')}</div>`:''}
+<div class="block"><h3>Ventas del mes</h3><div class="big">${S_(sum(delMes,v=>A(v).total))}</div>${row('Productos vendidos',delMes.length)}${row('Ganancia (antes de comisiones)',gHtml(sum(delMes,v=>A(v).ganancia)))}${row('Comisiones generadas',S_(sum(delMes,v=>A(v).comision)))}</div>
+<div class="block"><h3>Cobros</h3>${row('Total por cobrar','<b>'+S_(porCobrar)+'</b>')}${row('Pagos vencidos',venc.length?'<b class="neg">'+venc.length+'</b>':'0')}${row('Comisiones por pagar al staff',S_(sum(S.usuarios,u=>u.saldo)))}${row('Envíos pendientes',porEnviar)}</div>
+<div class="block"><h3>Ganancia neta real del mes</h3>${netoHTML(neto(mes))}</div>
+<div class="block"><h3>Dinero recibido este mes por cuenta</h3>${Object.entries(cuentas).sort((a,b)=>b[1]-a[1]).map(([k,v])=>row(esc(k),S_(v))).join('')||'<div class="hint">Aún no hay pagos este mes.</div>'}</div>
+<div class="block"><h3>Ranking del mes</h3>${Object.entries(rk).sort((a,b)=>b[1].t-a[1].t).map(([k,o],i)=>row((i+1)+'. '+esc(k)+` (${o.c})`,S_(o.t))).join('')||'<div class="hint">Aún no hay ventas este mes.</div>'}</div>`;}function vAprobar(){const pend=S.ventas.filter(v=>v.estado==='pendiente'),ret=S.retiros.filter(r=>r.estado==='solicitado'),rep=S.ventas.filter(v=>v.reporte&&!v.reporte.resuelto);return `<div class="block"><h3>Ventas pendientes (${pend.length})</h3>${pend.map(v=>`<div class="card" data-act="revisar" data-id="${v.id}">${thumb(v)}<div class="cinfo"><div class="t">${esc(v.productoNombre)}</div><div class="s">${esc(v.staffNombre)} · ${fechaHora(v.creado)}</div><div>${badge(v.tipo==='reserva'?['Reserva','b-purple']:['Venta','b-blue'])}</div><div class="nums"><span>Precio<b>${S_(v.precio)}</b></span>${v.tipo==='reserva'?`<span>Adelanto<b>${S_(v.adelanto)}</b></span>`:''}<span>Cliente<b>${esc((v.cliente&&v.cliente.nombre)||'—')}</b></span></div></div></div>`).join('')||'<div class="hint">No hay ventas por aprobar.</div>'}</div>
+<div class="block"><h3>Retiros solicitados (${ret.length})</h3>${ret.map(r=>`<div class="card" data-act="retiro" data-id="${r.id}"><div class="cinfo"><div class="t">${esc(r.staffNombre)}</div><div class="s">${fechaHora(r.creado)} · ${(r.ventas||[]).length} venta(s)</div></div><div class="big" style="font-size:18px">${S_(r.monto)}</div></div>`).join('')||'<div class="hint">No hay retiros solicitados.</div>'}</div>
+<div class="block"><h3>Canjes solicitados (${S.canjes.filter(c=>c.estado==='solicitado').length})</h3>${S.canjes.filter(c=>c.estado==='solicitado').map(c=>`<div class="card" data-act="canje" data-id="${c.id}">${thumb(c)}<div class="cinfo"><div class="t">${esc(c.productoNombre)}</div><div class="s">${esc(c.staffNombre)} · ${fechaHora(c.creado)}</div><div class="nums"><span>Saldo usado<b>${S_(c.saldoUsado)}</b></span><span>Diferencia<b>${S_(c.diferencia)}</b></span></div></div></div>`).join('')||'<div class="hint">No hay canjes solicitados.</div>'}</div>
+<div class="block"><h3>Reportes del staff (${rep.length})</h3>${rep.map(v=>`<div class="card" data-act="reporte" data-id="${v.id}"><div class="cinfo"><div class="t">${esc(v.productoNombre)}</div><div class="s">${esc(v.staffNombre)} · ${fechaHora(v.reporte.fecha)}</div><div class="s" style="color:#111">"${esc(v.reporte.texto)}"</div></div></div>`).join('')||'<div class="hint">No hay reportes.</div>'}</div>`;}function vProductos(){const tabs=[['todos','Todos'],['disponible','Disponibles'],['proceso','En proceso'],['reservado','Reservados'],['vendido','Vendidos']];let list=S.fil==='todos'?S.productos:S.productos.filter(p=>p.estado===S.fil);list=filtroQ(list,p=>[p.nombre,p.marca,p.codigo].join(' '));return `<button class="btn" data-act="nuevoProd" style="margin-bottom:12px">+ Nuevo producto</button>${filChips(tabs.map(([k,l])=>[k,l+' ('+(k==='todos'?S.productos.length:S.productos.filter(p=>p.estado===k).length)+')']))}${buscador('Buscar producto')}
+${list.map(p=>{const c=costoDe(p.id),g=n(p.precio)-c;return `<div class="card" data-act="prodDet" data-id="${p.id}">${thumb(p)}<div class="cinfo"><div class="t">${esc(p.nombre)}</div><div class="s">${esc(p.marca)}${p.codigo?' · '+esc(p.codigo):''}</div><div>${badge(PEST[p.estado]||['—',''])}</div><div class="nums"><span>Precio<b>${S_(p.precio)}</b></span><span>Costo<b>${S_(c)}</b></span><span>Ganancia<b class="${g>=0?'pos':'neg'}">${S_(g)}</b></span></div></div></div>`;}).join('')||'<div class="empty">No hay productos.</div>'}`;}function vCobros(){const tabs=[['todos','Por cobrar'],['envios','Envíos'],['reservas','Reservas'],['ventas','Ventas']];let list;if(S.fil==='envios')list=S.ventas.filter(v=>activa(v)&&A(v).envioEstado&&A(v).envioEstado!=='Entregado');else if(S.fil==='reservas')list=S.ventas.filter(v=>v.estado==='reservada');else if(S.fil==='ventas')list=S.ventas.filter(v=>v.estado==='aprobada').sort((a,b)=>String(A(b).fechaVenta).localeCompare(String(A(a).fechaVenta)));else list=S.ventas.filter(v=>activa(v)&&resta(A(v))>0).sort((a,b)=>String(A(a).compromiso||'9').localeCompare(String(A(b).compromiso||'9')));list=filtroQ(list,v=>[v.productoNombre,v.staffNombre,v.cliente&&v.cliente.nombre].join(' '));return `${filChips(tabs)}${buscador('Buscar por producto, cliente o vendedor')}${list.map(v=>{const a=A(v),r=resta(a);return `<div class="card" data-act="ventaDet" data-id="${v.id}">${thumb(v)}<div class="cinfo"><div class="t">${esc(v.productoNombre)}</div><div class="s">${esc((v.cliente&&v.cliente.nombre)||'Sin cliente')} · ${esc(v.staffNombre||'—')}</div><div>${badge(VEST[v.estado])}${a.metodo?badge([esc(a.metodo),'']):''}${a.envioEstado?badge([esc(a.envioEstado),a.envioEstado==='Entregado'?'b-ok':'b-blue']):''}${vencido(a)?badge(['Vencido','b-bad']):''}</div><div class="nums"><span>Total<b>${S_(a.total)}</b></span><span>Pagado<b>${S_(pagado(a))}</b></span><span>Resta<b class="${r>0?'neg':'pos'}">${S_(r)}</b></span>${a.compromiso&&r>0?`<span>Compromiso<b>${fcorta(a.compromiso)}</b></span>`:''}</div></div></div>`;}).join('')||'<div class="empty">No hay registros.</div>'}`;}function vMas(){if(S.view==='personal')return vPersonal();if(S.view==='gastos')return vGastos();if(S.view==='comision')return vComision();if(S.view==='cuentas')return vCuentas();if(S.view==='backup')return vBackup();const gm=gastosMes();return `<div class="block"><h3>Personal</h3>${row('Vendedores activos',S.usuarios.filter(u=>u.activo!==false).length)}<button class="btn mt" data-act="view" data-v="personal">Ver personal</button></div>
+<div class="block"><h3>Comisión y análisis</h3>${row('Comisión actual',esTramos()?'Monto fijo por precio':n(S.cfgA.pct)+' % de la ganancia')}${row('Mínimo de retiro',S_(S.cfgP.minRetiro))}<button class="btn sec mt" data-act="view" data-v="comision">Abrir análisis</button></div>
+<div class="block"><h3>Gastos</h3>${row('Gastos mensuales estimados',S_(gm.total))}<button class="btn sec mt" data-act="view" data-v="gastos">Abrir gastos</button></div>
+<div class="block"><h3>Cuentas de pago</h3>${row('Cuentas registradas',(S.cfgA.cuentas||[]).length)}<button class="btn sec mt" data-act="view" data-v="cuentas">Editar cuentas</button></div>
+<div class="block"><h3>Copia de seguridad</h3><div class="hint" style="margin:0 0 10px">Guarda y restaura todos los datos de Vanta Staff.</div><button class="btn sec" data-act="view" data-v="backup">Abrir copia de seguridad</button></div>
+${barraHTML()}
+<div class="block"><h3>Cuenta</h3>${row('Usuario',esc(ADMINS[yo()])+' · '+esc(yo()))}<button class="btn sec mt" data-act="logout">Cerrar sesión</button></div>`;}const atras='<button class="back" data-act="view" data-v="">← Más</button>';function vPersonal(){return `${atras}<button class="btn" data-act="nuevoStaff" style="margin-bottom:12px">+ Agregar vendedor</button>${S.usuarios.map(u=>{const vs=S.ventas.filter(v=>v.staffUid===u.id&&esVenta(v));return `<div class="card" data-act="staffDet" data-id="${u.id}"><div class="cinfo"><div class="t">${esc(u.nombre)}</div><div class="s">${esc(u.email)}</div><div>${badge(u.activo!==false?['Activo','b-ok']:['Desactivado','b-bad'])}</div><div class="nums"><span>Ventas<b>${vs.length}</b></span><span>Vendido<b>${S_(sum(vs,v=>v.precioFinal))}</b></span><span>Saldo comisión<b>${S_(u.saldo)}</b></span></div></div></div>`;}).join('')||'<div class="empty">Aún no agregas vendedores.</div>'}`;}function vGastos(){const gm=gastosMes(),rec=S.gastos.filter(g=>g.recurrente),pun=S.gastos.filter(g=>!g.recurrente).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));const card=g=>`<div class="card" data-act="gastoDet" data-id="${g.id}"><div class="cinfo"><div class="t">${esc(g.categoria)}</div><div class="s">${g.recurrente?'Cada mes':fcorta(g.fecha)}${g.concepto?' · '+esc(g.concepto):''}</div>${g.recurrente?badge(g.activo!==false?['Activo','b-ok']:['Pausado','']):''}</div><div style="font-weight:800;white-space:nowrap">${S_(g.monto)}</div></div>`;return `${atras}<button class="btn" data-act="nuevoGasto" style="margin-bottom:12px">+ Nuevo gasto</button>
+<div class="block"><h3>Gastos mensuales estimados</h3><div class="big">${S_(gm.total)}</div>${row('Recurrentes activos',S_(gm.rec))}${row('Puntuales (últimos 30 días)',S_(gm.pun))}<div class="hint">Solo lo ven las administradoras. Se usa en el análisis de comisión.</div></div>
+<div class="block"><h3>Mensuales (se repiten)</h3>${rec.map(card).join('')||'<div class="hint">Sin gastos mensuales.</div>'}</div>
+<div class="block"><h3>Puntuales</h3>${pun.map(card).join('')||'<div class="hint">Sin gastos puntuales.</div>'}</div>`;}function analisis(){const conDatos=S.productos.filter(p=>n(p.precio)>0&&costoDe(p.id)>0);const margen=conDatos.length?sum(conDatos,p=>(n(p.precio)-costoDe(p.id)) / n(p.precio)) / conDatos.length*100:0;const v30=S.ventas.filter(v=>v.estado==='aprobada'&&String(A(v).fechaVenta||'')>=hace(30));const g30=sum(v30,v=>Math.max(0,n(A(v).ganancia))),gm=gastosMes().total;const max=g30>0?Math.max(0,Math.min(25,(g30-gm) / g30*100)):0;const bajos=conDatos.filter(p=>(n(p.precio)-costoDe(p.id)) / n(p.precio)<0.2);return{margen,g30,gm,max,bajos,n30:v30.length,nProd:conDatos.length};}
+  function vComision(){const a=analisis(),lo=Math.floor(a.max*0.5),hi=Math.floor(a.max*0.8);if(!S.edCom)S.edCom={modo:esTramos()?'tramos':'pct',tramos:tramosOrd()};const E=S.edCom,ed=E.modo==='tramos';let rec;if(!a.n30)rec='<div class="hint">Aún no hay ventas aprobadas en los últimos 30 días. Cuando las haya, verás el % máximo seguro. Mientras tanto, apunta a una ganancia mensual mayor a tus gastos ('+S_(a.gm)+').</div>';else if(a.g30<=a.gm)rec='<div class="hint neg">Tu ganancia de los últimos 30 días no cubre tus gastos mensuales. Cualquier comisión te dejaría en pérdida.</div>';else rec=row('<b>% máximo seguro</b>','<b>'+a.max.toFixed(1)+' %</b>')+row('<b>Rango recomendado</b>','<b class="pos">'+lo+' % – '+hi+' %</b>')+'<div class="hint">El rango deja un colchón por si un mes vendes menos. Nunca pasa del 25 %.</div>';const tsOrd=tramosOrd(E.tramos);const tramosEd=E.tramos.map((t,i)=>`<div class="g2" style="align-items:end"><div><label>Desde (S/)</label><input data-tr="${i}" data-f="min" type="number" inputmode="decimal" step="1" value="${n(t.min)}"></div><div><label>Comisión (S/)</label><div style="display:flex;gap:6px"><input data-tr="${i}" data-f="monto" type="number" inputmode="decimal" step="1" value="${n(t.monto)}">${E.tramos.length>1?`<button class="btn danger sm" style="width:auto" data-act="delTramo" data-v="${i}">✕</button>`:''}</div></div></div>`).join('');const ds=S.productos.filter(p=>p.estado==='disponible');const gp=sum(ds,p=>Math.max(0,n(p.precio)-costoDe(p.id))),cp=sum(ds,p=>comDe(p.precio,n(p.precio)-costoDe(p.id)));const tabla=ds.map(p=>{const g=n(p.precio)-costoDe(p.id),c=comDe(p.precio,g),alto=g>0&&c / g>0.3;return row(esc(p.nombre)+'<div class="hint">'+S_(p.precio)+' · comisión '+S_(c)+(alto?' · '+badge(['Revisa precio','b-warn']):'')+'</div>','<span class="hint">Te queda</span><br>'+gHtml(g-c));}).join('')||'<div class="hint">No hay productos disponibles.</div>';return `${atras}
+<div class="block"><h3>Tipo de comisión</h3><div class="chips"><button class="chip ${ed?'on':''}" data-act="comModo" data-v="tramos">Monto fijo por precio</button><button class="chip ${!ed?'on':''}" data-act="comModo" data-v="pct">% de la ganancia</button></div>
+${ed?`<div class="hint" style="margin:0 0 4px">El vendedor gana un monto fijo según el precio final de venta. Nunca gana más que tu ganancia de esa venta, así no sales en pérdida.</div>${tramosEd}<button class="btn ghost sm mt" data-act="addTramo">+ Agregar tramo</button>
+<div class="mt">${tsOrd.map((t,i)=>row(rangoTxt(tsOrd,i),'<b>'+S_(t.monto)+'</b>')).join('')}</div>`:`<label>% de comisión sobre la ganancia</label><input id="c_pct" type="number" inputmode="decimal" step="0.5" value="${n(S.cfgA.pct)}">`}</div>
+<div class="block"><h3>Retiros y canjes</h3><label>Mínimo para retirar (S/)</label><input id="c_min" type="number" inputmode="decimal" step="1" value="${n(S.cfgP.minRetiro)}"><div class="g2"><div><label>Mínimo para canjear (S/)</label><input id="c_mc" type="number" inputmode="decimal" step="1" value="${n(S.cfgP.minCanje)}"></div><div><label>% adicional por canje</label><input id="c_bc" type="number" inputmode="decimal" step="0.5" value="${n(S.cfgP.bonoCanje)}"></div></div><button class="btn mt" data-act="guardarCom">Guardar</button><div class="hint">Los cambios se aplican a las ventas que apruebes desde ahora.</div></div>
+<div class="block"><h3>Ganancia neta real (desde el inicio)</h3>${netoHTML(neto(''))}</div>
+<div class="block"><h3>Proyección del stock disponible</h3>${row('Productos disponibles',ds.length)}${row('Ganancia si se vende todo',S_(gp))}${row('Comisión ('+comTxt()+') si todo lo vende el staff',S_(cp))}${row('<b>Te quedaría</b>',gHtml(gp-cp))}</div>
+${esTramos()?`<div class="block"><h3>Comisión por producto</h3>${tabla}<div class="hint">"Revisa precio": la comisión se lleva más del 30 % de tu ganancia.</div></div>`:`<div class="block"><h3>Simulación</h3><label>Prueba un porcentaje</label><input id="simPct" type="number" inputmode="decimal" step="0.5" value="${n(S.cfgA.pct)}"><div id="simBox">${simHTML(n(S.cfgA.pct))}</div></div>`}
+<div class="block"><h3>Análisis</h3>${row('Margen promedio de tus productos',a.nProd?a.margen.toFixed(1)+' %':'—')}${row('Ganancia últimos 30 días ('+a.n30+' ventas)',S_(a.g30))}${row('Gastos mensuales',S_(a.gm))}${row('Te queda antes de comisiones',gHtml(a.g30-a.gm))}${esTramos()?'':rec}</div>
+<div class="block"><h3>Productos con margen bajo (menos de 20 %)</h3>${a.bajos.map(p=>row(esc(p.nombre)+' <span class="hint">'+esc(p.marca)+'</span>',(((n(p.precio)-costoDe(p.id)) / n(p.precio))*100).toFixed(1)+' %')).join('')||'<div class="hint">Ninguno.</div>'}</div>`;}function simHTML(pct){const a=analisis(),com=a.g30*n(pct) / 100,queda=a.g30-com-a.gm;return row('Comisiones a pagar (30 días)',S_(com))+row('Te queda después de comisiones y gastos',gHtml(queda))+(a.n30?'':'<div class="hint">Sin ventas en los últimos 30 días para simular.</div>');}function vCuentas(){const cs=S.cfgA.cuentas||[];return `${atras}<div class="block"><h3>Cuentas donde recibes dinero</h3>${cs.map((c,i)=>`<div class="row"><span>${esc(c)}</span><span><button class="btn danger sm" style="width:auto" data-act="delCuenta" data-v="${i}">Quitar</button></span></div>`).join('')||'<div class="hint">Sin cuentas.</div>'}<label>Nueva cuenta</label><input id="nuevaCuenta" placeholder="Ej: Yape Milagros, BCP Anderson, Interbank"><button class="btn mt" data-act="addCuenta">Agregar</button></div>`;}function vBackup(){const l=S.respaldos;const lista=l===null?'<div class="hint">Cargando…</div>':l.length?l.map(r=>`<div class="card"><div class="cinfo"><div class="t">${fechaHora(r.creado)}</div><div class="s">${n(r.np)} productos · ${n(r.nv)} ventas · ${n(r.nu)} vendedores${r.por?' · '+esc(nombre(r.por)):''}</div><div class="actions"><button class="btn danger sm" data-act="borrarCopia" data-id="${r.id}">Eliminar</button><button class="btn sm" data-act="restCopia" data-id="${r.id}">Restaurar</button></div></div></div>`).join(''):'<div class="hint">Aún no tienes copias.</div>';return `${atras}<div class="block"><h3>Copia en la nube</h3><button class="btn" data-act="hacerCopia">Hacer copia ahora</button><div style="margin-top:12px">${lista}</div></div>
+<div class="block"><h3>Copia en tu celular</h3><div class="hint" style="margin:0 0 10px">Copia los datos como texto para guardarlos en WhatsApp, Notas o un correo.</div><button class="btn sec" data-act="copiarTexto">Copiar respaldo</button><button class="btn ghost mt" data-act="restTexto">Restaurar desde texto</button></div>
+<div class="hint" style="text-align:center">No incluye las fotos (se quedan en la nube) ni las contraseñas del staff.</div>`;}function vCatalogo(){let list=S.productos.filter(p=>p.estado==='disponible'||p.estado==='proceso');list=filtroQ(list,p=>[p.nombre,p.marca,p.codigo].join(' '));return `${buscador('Buscar producto')}${list.map(p=>`<div class="card ${p.estado==='proceso'?'gray':''}"><div data-act="verProd" data-id="${p.id}">${thumb(p)}</div><div class="cinfo"><div class="info" data-act="verProd" data-id="${p.id}"><div class="t">${esc(p.nombre)}</div><div class="s">${esc(p.marca)}${p.codigo?' · '+esc(p.codigo):''}</div>${p.estado==='proceso'?badge(['En proceso','b-warn']):''}<div class="nums"><span>Precio<b>${S_(p.precio)}</b></span>${esTramos()?`<span>Tu comisión<b class="pos">${S_(tramoDe(p.precio))}</b></span>`:''}</div></div>${p.estado==='disponible'?`<div class="actions"><button class="btn sec sm" data-act="sReservar" data-id="${p.id}">Reservar</button><button class="btn sm" data-act="sVender" data-id="${p.id}">Vender</button></div>`:''}</div></div>`).join('')||'<div class="empty">No hay productos disponibles.</div>'}`;}function vMisVentas(){const apr=S.ventas.filter(esVenta);const tabs=[['todos','Todas'],['pendiente','Pendientes'],['aprobada','Aprobadas'],['reservada','Reservas'],['rechazada','Rechazadas']];let list=S.fil==='todos'?S.ventas:S.ventas.filter(v=>v.estado===S.fil);const rk=S.cfgP.ranking,mipos=rk&&rk.mes===mesActual()&&rk.pos?rk.pos[auth.currentUser.uid]:null;return `<div class="block"><h3>Ranking del mes</h3><div class="big">${mipos?mipos+'.º lugar':'—'}</div><div class="hint">${mipos?'De '+rk.total+' vendedores. ¡Sigue así!':'Aún no tienes ventas aprobadas este mes.'}</div></div>
+<div class="block"><h3>Mi resumen</h3>${row('Ventas aprobadas',apr.length)}${row('Total vendido',S_(sum(apr,v=>v.precioFinal)))}${row('Saldo de comisión','<b>'+S_(S.me&&S.me.saldo)+'</b>')}</div>${filChips(tabs)}
+${list.map(v=>{const rp=v.reporte;return `<div class="card">${thumb(v)}<div class="cinfo"><div class="t">${esc(v.productoNombre)}</div><div class="s">${fechaHora(v.creado)} · ${v.tipo==='reserva'?'Reserva':v.tipo==='canje'?'Canje':'Venta'}</div><div>${badge(VEST[v.estado])}${v.retiroId?badge(['Comisión pagada','b-blue']):''}</div><div class="nums"><span>Precio<b>${S_(v.precioFinal||v.precio)}</b></span><span>Cliente<b>${esc((v.cliente&&v.cliente.nombre)||'—')}</b></span></div>${v.motivo?'<div class="s neg">Motivo: '+esc(v.motivo)+'</div>':''}${rp?`<div class="s">Reporte: "${esc(rp.texto)}" ${rp.resuelto?'<b class="pos">· Respondido</b>'+(rp.respuesta?': '+esc(rp.respuesta):''):'<b>· En revisión</b>'}</div>`:''}${(v.estado==='aprobada'||v.estado==='reservada')&&(!rp||rp.resuelto)?`<div class="actions"><button class="btn ghost sm" data-act="sReportar" data-id="${v.id}">Reportar problema</button></div>`:''}</div></div>`;}).join('')||'<div class="empty">Aún no tienes ventas aquí.</div>'}`;}function vSaldo(){const saldo=n(S.me&&S.me.saldo),min=n(S.cfgP.minRetiro),mc=n(S.cfgP.minCanje),bono=n(S.cfgP.bonoCanje),meta=Math.min(min||mc,mc||min),pct=meta?Math.min(100,saldo / meta*100):100;const pendR=S.retiros.find(r=>r.estado==='solicitado'),pendC=S.canjes.find(c=>c.estado==='solicitado');const incl=S.ventas.filter(v=>v.estado==='aprobada'&&v.comisionada&&!v.retiroId);let accion='';if(pendR)accion=`<div class="hint"><b>Retiro solicitado por ${S_(pendR.monto)}</b> el ${fechaHora(pendR.creado)}. En espera de pago.</div>`;else if(pendC)accion=`<div class="hint"><b>Canje solicitado: ${esc(pendC.productoNombre)}</b>. En espera de aprobación.</div>`;else{if(saldo>=min&&saldo>0)accion+='<button class="btn mt" data-act="sRetiro">Solicitar retiro</button>';if(saldo>=mc&&saldo>0)accion+=`<button class="btn sec mt" data-act="sCanje">Canjear por producto${bono?' (+'+bono+' %)':''}</button>`;if(!accion)accion=`<div class="hint">Te faltan <b>${S_(meta-saldo)}</b> para poder retirar o canjear (mínimo ${S_(meta)}).</div>`;if(bono&&saldo>=mc)accion+=`<div class="hint">Si canjeas, tu saldo vale <b>${S_(saldo*(1+bono / 100))}</b> en productos.</div>`;}const hist=[...S.retiros.map(r=>({t:r.creado,txt:'Retiro',m:r.monto,e:r.estado==='pagado'?['Pagado','b-ok']:['Solicitado','b-warn']})),...S.canjes.map(c=>({t:c.creado,txt:'Canje: '+esc(c.productoNombre),m:c.saldoUsado,e:CEST[c.estado]||['—','']}))].sort((a,b)=>b.t-a.t);return `<div class="block"><h3>Mi saldo de comisión</h3><div class="big">${S_(saldo)}</div><div class="bar"><i style="width:${pct}%"></i></div>${accion}</div>
+<div class="block"><h3>Ventas incluidas en mi saldo (${incl.length})</h3>${incl.map(v=>row(esc(v.productoNombre)+'<div class="hint">'+fechaHora(v.aprobadoEn||v.creado)+'</div>',S_(v.precioFinal))).join('')||'<div class="hint">Aún no hay ventas aprobadas en tu saldo.</div>'}</div>
+<div class="block"><h3>Historial de retiros y canjes</h3>${hist.map(h=>row(h.txt+'<div class="hint">'+fechaHora(h.t)+'</div>',S_(h.m)+'<br>'+badge(h.e))).join('')||'<div class="hint">Aún no tienes retiros ni canjes.</div>'}</div>`;}function vPerfil(){const m=S.me||{};return `<div class="block"><h3>Mi perfil</h3>${row('Nombre',esc(m.nombre))}${row('Correo',esc(m.email))}${m.tel?row('Teléfono',esc(m.tel)):''}</div>
+<div class="block"><h3>Cambiar contraseña</h3><label>Nueva contraseña</label><input id="np1" type="password"><label>Repite la contraseña</label><input id="np2" type="password"><button class="btn mt" data-act="cambiarPass">Cambiar contraseña</button></div>
+${barraHTML()}
+<button class="btn sec" data-act="logout">Cerrar sesión</button>`;}async function formProd(id){const p=id?getP(id):null;let fotos=[];if(p){try{const d=await getDoc(doc(db,'media',id));if(d.exists())fotos=[...(d.data().fotos||[])];}catch(e){err(e);}}const v=(k,d='')=>esc(p&&p[k]!==undefined&&p[k]!==null?p[k]:d);const ov=sheet(p?'Editar producto':'Nuevo producto',`
+<div class="block"><h3>Producto</h3><label>Nombre *</label><input id="p_n" value="${v('nombre')}">
+<div class="g2"><div><label>Marca *</label><input id="p_m" value="${v('marca')}"></div><div><label>Código</label><input id="p_c" value="${v('codigo')}"></div></div>
+<label>Descripción (opcional)</label><textarea id="p_d" placeholder="Color, tamaño, detalles…">${v('descripcion')}</textarea></div>
+<div class="block"><h3>Fotos <span id="p_fc"></span></h3><div class="photos" id="p_f"></div><label class="filebtn">🖼 Elegir de la galería<input type="file" accept="image/*" id="p_g"></label><div class="hint">Hasta 3 fotos.</div></div>
+<div class="block"><h3>Precios</h3><div class="g2"><div><label>Precio de venta (S/) *</label><input id="p_pv" type="number" inputmode="decimal" step="0.01" value="${v('precio')}"></div><div><label>Costo total (S/) *</label><input id="p_co" type="number" inputmode="decimal" step="0.01" value="${p?costoDe(id)||'':''}"></div></div>
+<div class="hint">El costo total incluye todo (compra, taxes, envío por kilo, flete, caja…). Solo lo ven las administradoras.</div>
+<div class="row mt"><span>Ganancia</span><span id="p_g2"></span></div></div>
+<button class="btn" id="p_ok">Guardar</button>${p?'<button class="btn danger mt" id="p_del">Eliminar producto</button>':''}`);const q=s=>ov.querySelector(s);const draw=()=>{q('#p_f').innerHTML=fotos.map((f,i)=>`<div class="ph" style="background-image:url(${f})"><button data-i="${i}">✕</button></div>`).join('');q('#p_fc').textContent=fotos.length+'/3';};const gan=()=>{const pv=n(q('#p_pv').value),co=n(q('#p_co').value);q('#p_g2').innerHTML=gHtml(pv-co)+(pv?' · '+((pv-co) / pv*100).toFixed(1)+' %':'');};draw();gan();ov.addEventListener('input',gan);q('#p_f').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){fotos.splice(+i,1);draw();}};q('#p_g').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(fotos.length>=3){e.target.value='';return toast('Máximo 3 fotos','warn');}try{fotos.push(await comprimir(f,900,0.6,280000));draw();}catch(x){toast('No se pudo leer la imagen','warn');}e.target.value='';});q('#p_ok').onclick=async()=>{const d={nombre:q('#p_n').value.trim(),marca:q('#p_m').value.trim(),codigo:q('#p_c').value.trim(),descripcion:q('#p_d').value.trim(),precio:n(q('#p_pv').value)};const costo=n(q('#p_co').value);if(!d.nombre||!d.marca)return toast('Falta nombre o marca','warn');if(!d.precio)return toast('Falta el precio de venta','warn');if(!costo)return toast('Falta el costo total','warn');const btn=q('#p_ok');btn.disabled=true;btn.textContent='Guardando…';try{d.thumb=fotos[0]?await comprimirSrc(fotos[0],160,0.6):null;let pid=id;if(p)await updateDoc(doc(db,'productos',id),d);else pid=(await addDoc(collection(db,'productos'),{...d,estado:'disponible',creado:Date.now()})).id;await setDoc(doc(db,'media',pid),{fotos});await setDoc(doc(db,'costos',pid),{costo});ov.remove();toast(p?'Producto actualizado':'Producto guardado');}catch(e){err(e);btn.disabled=false;btn.textContent='Guardar';}};const del=q('#p_del');if(del)del.onclick=async()=>{if(!await confirmar('¿Eliminar este producto?','Las ventas ya registradas se conservan.'))return;try{const b=writeBatch(db);b.delete(doc(db,'productos',id));b.delete(doc(db,'media',id));b.delete(doc(db,'costos',id));await b.commit();ov.remove();toast('Producto eliminado');}catch(e){err(e);}};}async function verProducto(id,admin){const p=getP(id);if(!p)return;const ov=sheet(p.nombre,'<div class="empty">Cargando…</div>',admin);if(admin)ov.querySelector('[data-a="edit"]').onclick=()=>{ov.remove();formProd(id);};let fotos=[];try{const d=await getDoc(doc(db,'media',id));if(d.exists())fotos=d.data().fotos||[];}catch(e){err(e);}const c=costoDe(id);let h=(fotos.length?`<div class="gallery">${fotos.map(f=>`<img src="${f}">`).join('')}</div>`:'')+`<div class="block">${row('Marca',esc(p.marca))}${row('Código',esc(p.codigo||'—'))}${p.descripcion?row('Descripción',esc(p.descripcion)):''}${row('Precio de venta','<b>'+S_(p.precio)+'</b>')}${!admin&&esTramos()?row('Tu comisión','<b class="pos">'+S_(tramoDe(p.precio))+'</b>'):''}${admin?row('Costo total',S_(c))+row('Ganancia',gHtml(n(p.precio)-c))+row('Estado',badge(PEST[p.estado]||['—',''])):''}</div>`;if(admin&&p.estado==='disponible')h+='<div class="actions"><button class="btn sec" id="d_res">Registrar reserva</button><button class="btn" id="d_ven">Registrar venta</button></div>';if(!admin&&p.estado==='disponible')h+='<div class="actions"><button class="btn sec" id="d_res">Reservar</button><button class="btn" id="d_ven">Vender</button></div>';ov.querySelector('.body').innerHTML=h;const r=ov.querySelector('#d_res'),v=ov.querySelector('#d_ven');if(r)r.onclick=()=>{ov.remove();admin?aprobarForm(null,p,'reserva'):sVentaForm(id,'reserva');};if(v)v.onclick=()=>{ov.remove();admin?aprobarForm(null,p,'venta'):sVentaForm(id,'venta');};}function aprobarForm(v,pDirecto,tipoDirecto){const p=v?getP(v.productoId):pDirecto,tipo=v?v.tipo:tipoDirecto,esRes=tipo==='reserva';if(!p)return toast('El producto ya no existe','warn');const costo=costoDe(p.id),pct=n(S.cfgA.pct),staffUid=v?v.staffUid:null,cl=(v&&v.cliente)||{};const cuentas=S.cfgA.cuentas&&S.cfgA.cuentas.length?S.cfgA.cuentas:['—'];const ov=sheet(v?(esRes?'Aprobar reserva':'Aprobar venta'):(esRes?'Registrar reserva':'Registrar venta'),`
+<div class="block"><div style="font-weight:700">${esc(p.nombre)}</div><div class="hint">${esc(p.marca)}${v?' · Vendedor: '+esc(v.staffNombre):' · Venta directa'}</div>${v&&v.nota?'<div class="hint">Nota del vendedor: '+esc(v.nota)+'</div>':''}</div>
+<div class="block"><h3>Cliente</h3><div class="g2"><div><label>Nombre</label><input id="a_cn" value="${esc(cl.nombre||'')}"></div><div><label>Teléfono</label><input id="a_ct" type="tel" value="${esc(cl.tel||'')}"></div></div></div>
+<div class="block"><h3>Venta</h3><label>Precio final (S/)</label><input id="a_p" type="number" inputmode="decimal" step="0.01" value="${n(v?v.precio:p.precio)||''}">
+<label>Envío</label>${chipsHTML('a_t',['S/ 0','Personalizado'],'S/ 0')}
+<div id="a_pw" style="display:none"><label>Destino</label><input id="a_d" value="${esc((v&&v.destino)||'')}" placeholder="Ej: Lima, Provincia, Arequipa…"><label>Monto del envío (S/)</label><input id="a_m" type="number" inputmode="decimal" step="0.01"></div></div>
+<div class="block"><h3>Pago</h3><label>Método</label>${chipsHTML('a_mp',PAGOS,'Yape')}
+<label>Cuenta donde entró el dinero</label><select id="a_cu">${cuentas.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+<label>Tipo de pago</label>${chipsHTML('a_pt',['Completo','En partes'],esRes?'En partes':'Completo')}
+<div id="a_pp" style="display:${esRes?'block':'none'}"><div class="g2"><div><label>Adelanto (S/)</label><input id="a_ad" type="number" inputmode="decimal" step="0.01" value="${n(v&&v.adelanto)||''}"></div><div><label>Fecha de compromiso</label><input id="a_fc" type="date"></div></div><div class="hint" id="a_rs"></div></div>
+<label>Descripción (opcional)</label><textarea id="a_ds"></textarea></div>
+<div class="block">${row('Costo total',S_(costo))}${row('Ganancia','<span id="a_g"></span>')}${staffUid?row('Comisión ('+comTxt()+')','<span id="a_co"></span>'):''}${esRes&&staffUid?'<div class="hint">En reservas, la comisión se suma cuando la conviertas en venta.</div>':''}</div>
+<button class="btn" id="a_ok">${v?'Aprobar':'Guardar'}</button>${v?'<button class="btn danger mt" id="a_no">Rechazar</button>':''}`);const q=s=>ov.querySelector(s);let envT='S/ 0',met='Yape',pT=esRes?'En partes':'Completo';const env=()=>envT==='S/ 0'?0:n(q('#a_m').value);const calc=()=>{const pr=n(q('#a_p').value),g=pr-costo-env();q('#a_g').innerHTML=gHtml(g);if(q('#a_co'))q('#a_co').textContent=esRes?'—':S_(comDe(pr,g));q('#a_rs').textContent='Resta: '+S_(Math.max(0,pr-n(q('#a_ad').value)));};chipsBind(ov,'a_t',x=>{envT=x;q('#a_pw').style.display=x==='S/ 0'?'none':'block';calc();});chipsBind(ov,'a_mp',x=>{met=x;});chipsBind(ov,'a_pt',x=>{pT=x;q('#a_pp').style.display=x==='En partes'?'block':'none';calc();});ov.addEventListener('input',calc);calc();q('#a_ok').onclick=async()=>{const precio=n(q('#a_p').value);if(!precio)return toast('Falta el precio final','warn');if(envT!=='S/ 0'&&q('#a_m').value==='')return toast('Falta el monto del envío','warn');const actual=getP(p.id);if(!actual||(v?actual.estado!=='proceso'&&actual.estado!=='disponible':actual.estado!=='disponible'))return toast('Ese producto ya no está disponible','warn');if(!await confirmar('¿Estás seguro?',(esRes?'Se registrará la reserva':'Se registrará la venta')+' por '+S_(precio)+'.'))return;const envio=env(),gan=precio-costo-envio,cuenta=q('#a_cu').value,ad=n(q('#a_ad').value);const com=!esRes&&staffUid?comDe(precio,gan):0;const pagos=pT==='Completo'?[{fecha:hoy(),monto:precio,metodo:met,cuenta}]:(ad>0?[{fecha:hoy(),monto:ad,metodo:met,cuenta}]:[]);const adm={total:precio,costo,envio,destino:envT==='S/ 0'?'':q('#a_d').value.trim(),metodo:met,cuenta,pagoTipo:pT,pagos,compromiso:pT==='En partes'?q('#a_fc').value:'',descripcion:q('#a_ds').value.trim(),ganancia:gan,comisionPct:esRes||esTramos()?0:pct,comisionModo:esTramos()?'tramos':'pct',comision:com,fechaVenta:esRes?'':hoy(),aprobadoPor:yo(),aprobadoEn:Date.now(),envioEstado:'Por enviar',empresa:'',rastreo:''};const cliente={nombre:q('#a_cn').value.trim(),tel:q('#a_ct').value.trim()};try{const b=writeBatch(db);const ref=v?doc(db,'ventas',v.id):doc(collection(db,'ventas'));const est=esRes?'reservada':'aprobada';if(v)b.update(ref,{estado:est,precioFinal:precio,cliente,aprobadoEn:Date.now(),comisionada:!esRes&&!!staffUid});else b.set(ref,{productoId:p.id,productoNombre:p.nombre,marca:p.marca,thumb:p.thumb||null,staffUid:null,staffNombre:'Directa ('+ADMINS[yo()]+')',tipo,precio,precioFinal:precio,cliente,destino:adm.destino,nota:'',estado:est,creado:Date.now(),aprobadoEn:Date.now(),comisionada:false});b.set(doc(db,'ventasAdmin',ref.id),adm);b.update(doc(db,'productos',p.id),{estado:esRes?'reservado':'vendido'});if(com>0)b.update(doc(db,'usuarios',staffUid),{saldo:increment(com),totalComision:increment(com)});await b.commit();ov.remove();toast(esRes?'Reserva registrada':'Venta registrada');}catch(e){err(e);}};const no=q('#a_no');if(no)no.onclick=()=>{ov.remove();rechazar(v);};}function rechazar(v){const ov=sheet('Rechazar',`<div class="block"><label>Motivo (lo verá el vendedor)</label><textarea id="r_m" placeholder="Ej: el cliente canceló"></textarea></div><button class="btn danger" id="r_ok">Rechazar venta</button>`);ov.querySelector('#r_ok').onclick=async()=>{if(!await confirmar('¿Rechazar esta venta?','El producto vuelve a estar disponible.'))return;try{const b=writeBatch(db);b.update(doc(db,'ventas',v.id),{estado:'rechazada',motivo:ov.querySelector('#r_m').value.trim(),revisadoPor:yo()});const p=getP(v.productoId);if(p&&p.estado==='proceso')b.update(doc(db,'productos',p.id),{estado:'disponible'});await b.commit();ov.remove();toast('Venta rechazada');}catch(e){err(e);}};}function ventaDet(id){const v=getV(id);if(!v)return;const a=A(v),r=resta(a);const ov=sheet(v.productoNombre,`
+<div class="block">${row('Estado',badge(VEST[v.estado]))}${row('Tipo',v.tipo==='reserva'?'Reserva':'Venta')}${row('Vendedor',esc(v.staffNombre||'—'))}${row('Cliente',esc((v.cliente&&v.cliente.nombre)||'—'))}${v.cliente&&v.cliente.tel?row('Teléfono',esc(v.cliente.tel)):''}${row('Aprobada',fechaHora(a.aprobadoEn)+(a.aprobadoPor?' · '+esc(nombre(a.aprobadoPor)):''))}</div>
+<div class="block"><h3>Números</h3>${row('Precio final','<b>'+S_(a.total)+'</b>')}${row('Costo total',S_(a.costo))}${row('Envío'+(a.destino?' ('+esc(a.destino)+')':''),S_(a.envio))}${row('Ganancia',gHtml(a.ganancia))}${v.staffUid?row('Comisión ('+(a.comisionModo==='tramos'?'monto fijo':n(a.comisionPct)+' %')+')',S_(a.comision)):''}</div>
+<div class="block"><h3>Pagos</h3>${(a.pagos||[]).map(p=>row(fcorta(p.fecha)+' · '+esc(p.metodo)+'<div class="hint">'+esc(p.cuenta||'')+'</div>',S_(p.monto))).join('')||'<div class="hint">Sin pagos aún.</div>'}${row('<b>Pagado</b>',S_(pagado(a)))}${row('<b>Resta</b>',r>0?'<b class="neg">'+S_(r)+'</b>':'<b class="pos">S/ 0.00</b>')}${a.compromiso&&r>0?row('Fecha de compromiso',fcorta(a.compromiso)+(vencido(a)?' '+badge(['Vencido','b-bad']):'')):''}${a.descripcion?row('Descripción',esc(a.descripcion)):''}</div>
+${a.envioEstado?`<div class="block"><h3>Envío</h3>${row('Estado',badge([esc(a.envioEstado),a.envioEstado==='Entregado'?'b-ok':'b-blue']))}${a.empresa?row('Empresa',esc(a.empresa)):''}${a.rastreo?row('Código de rastreo',esc(a.rastreo)):''}${activa(v)?'<button class="btn sec mt" id="v_en">Actualizar envío</button>':''}</div>`:''}
+${activa(v)&&r>0?'<button class="btn" id="v_pg">Registrar pago</button>':''}
+${v.estado==='reservada'?'<button class="btn mt" id="v_cv">Convertir en venta</button><button class="btn danger mt" id="v_cr">Cancelar reserva</button>':''}
+${v.estado==='aprobada'&&!v.retiroId&&v.tipo!=='canje'?'<button class="btn danger mt" id="v_an">Anular venta</button>':''}`);const q=s=>ov.querySelector(s);if(q('#v_pg'))q('#v_pg').onclick=()=>{ov.remove();registrarPago(id);};if(q('#v_en'))q('#v_en').onclick=()=>{ov.remove();envioForm(id);};if(q('#v_cv'))q('#v_cv').onclick=async()=>{const pct=n(S.cfgA.pct),com=v.staffUid?comDe(a.total,a.ganancia):0;if(!await confirmar('¿Convertir en venta?','El producto pasa a Vendido'+(v.staffUid?' y se suma '+S_(com)+' de comisión al vendedor.':'.')))return;try{const b=writeBatch(db);b.update(doc(db,'ventas',id),{estado:'aprobada',comisionada:!!v.staffUid});b.update(doc(db,'ventasAdmin',id),{fechaVenta:hoy(),comisionPct:esTramos()?0:pct,comisionModo:esTramos()?'tramos':'pct',comision:com});b.update(doc(db,'productos',v.productoId),{estado:'vendido'});if(com>0)b.update(doc(db,'usuarios',v.staffUid),{saldo:increment(com),totalComision:increment(com)});await b.commit();ov.remove();toast('Convertida en venta');}catch(e){err(e);}};if(q('#v_cr'))q('#v_cr').onclick=async()=>{if(!await confirmar('¿Cancelar la reserva?','El producto vuelve a estar disponible. Los pagos recibidos quedan registrados.'))return;try{const b=writeBatch(db);b.update(doc(db,'ventas',id),{estado:'cancelada'});b.update(doc(db,'ventasAdmin',id),{cancelada:true});if(getP(v.productoId))b.update(doc(db,'productos',v.productoId),{estado:'disponible'});await b.commit();ov.remove();toast('Reserva cancelada');}catch(e){err(e);}};if(q('#v_an'))q('#v_an').onclick=async()=>{if(!await confirmar('¿Anular esta venta?','El producto vuelve a estar disponible'+(n(a.comision)>0?' y se descuentan '+S_(a.comision)+' del saldo del vendedor.':'.')))return;try{const b=writeBatch(db);b.update(doc(db,'ventas',id),{estado:'anulada'});b.update(doc(db,'ventasAdmin',id),{anulada:true});if(getP(v.productoId))b.update(doc(db,'productos',v.productoId),{estado:'disponible'});if(n(a.comision)>0&&v.staffUid)b.update(doc(db,'usuarios',v.staffUid),{saldo:increment(-n(a.comision)),totalComision:increment(-n(a.comision))});await b.commit();ov.remove();toast('Venta anulada');}catch(e){err(e);}};}function registrarPago(id){const v=getV(id),a=A(v),cuentas=S.cfgA.cuentas&&S.cfgA.cuentas.length?S.cfgA.cuentas:['—'];const ov=sheet('Registrar pago',`<div class="block"><div style="font-weight:700">${esc(v.productoNombre)}</div><div class="hint">Resta ${S_(resta(a))}</div>
+<div class="g2"><div><label>Monto (S/)</label><input id="g_m" type="number" inputmode="decimal" step="0.01" value="${resta(a)}"></div><div><label>Fecha</label><input id="g_f" type="date" value="${hoy()}"></div></div>
+<label>Método</label>${chipsHTML('g_mp',PAGOS,a.metodo||'Yape')}<label>Cuenta</label><select id="g_cu">${cuentas.map(c=>`<option ${c===a.cuenta?'selected':''}>${esc(c)}</option>`).join('')}</select></div><button class="btn" id="g_ok">Guardar pago</button>`);let met=a.metodo||'Yape';chipsBind(ov,'g_mp',x=>{met=x;});ov.querySelector('#g_ok').onclick=async()=>{const m=n(ov.querySelector('#g_m').value);if(!m)return toast('Falta el monto','warn');if(!await confirmar('¿Estás seguro?','Se registrará un pago de '+S_(m)+'.'))return;try{await updateDoc(doc(db,'ventasAdmin',id),{pagos:[...(a.pagos||[]),{fecha:ov.querySelector('#g_f').value||hoy(),monto:m,metodo:met,cuenta:ov.querySelector('#g_cu').value}]});ov.remove();toast('Pago registrado');}catch(e){err(e);}};}
+  function retiroDet(id){const r=S.retiros.find(x=>x.id===id);if(!r)return;const vs=(r.ventas||[]).map(getV).filter(Boolean);const ov=sheet('Retiro de '+r.staffNombre,`<div class="block"><div class="big">${S_(r.monto)}</div><div class="hint">Solicitado ${fechaHora(r.creado)} · El vendedor confirmó que sus ventas están correctas.</div></div>
+<div class="block"><h3>Ventas incluidas (${vs.length})</h3>${vs.map(v=>row(esc(v.productoNombre)+'<div class="hint">'+fcorta(A(v).fechaVenta)+'</div>',S_(A(v).comision))).join('')}</div>
+${r.estado==='solicitado'?'<button class="btn" id="t_ok">Marcar como pagado</button>':''}`);const ok=ov.querySelector('#t_ok');if(ok)ok.onclick=async()=>{if(!await confirmar('¿Ya pagaste este retiro?','Se descontarán '+S_(r.monto)+' del saldo de '+r.staffNombre+'.'))return;try{const b=writeBatch(db);b.update(doc(db,'retiros',id),{estado:'pagado',pagadoEn:Date.now(),pagadoPor:yo()});b.update(doc(db,'usuarios',r.staffUid),{saldo:increment(-n(r.monto))});vs.forEach(v=>b.update(doc(db,'ventas',v.id),{retiroId:id}));await b.commit();ov.remove();toast('Retiro pagado');}catch(e){err(e);}};}function reporteResp(id){const v=getV(id);const ov=sheet('Reporte',`<div class="block"><div style="font-weight:700">${esc(v.productoNombre)}</div><div class="hint">${esc(v.staffNombre)} · ${fechaHora(v.reporte.fecha)}</div><div class="mt">"${esc(v.reporte.texto)}"</div></div><div class="block"><label>Respuesta (la verá el vendedor)</label><textarea id="rp_t"></textarea></div><button class="btn" id="rp_ok">Responder y cerrar</button><button class="btn sec mt" id="rp_v">Ver la venta</button>`);ov.querySelector('#rp_v').onclick=()=>{ov.remove();ventaDet(id);};ov.querySelector('#rp_ok').onclick=async()=>{try{await updateDoc(doc(db,'ventas',id),{reporte:{...v.reporte,resuelto:true,respuesta:ov.querySelector('#rp_t').value.trim(),respondidoPor:yo()}});ov.remove();toast('Reporte respondido');}catch(e){err(e);}};}function envioForm(id){const v=getV(id),a=A(v);let st=a.envioEstado||'Por enviar';const ov=sheet('Actualizar envío',`<div class="block"><div style="font-weight:700">${esc(v.productoNombre)}</div><div class="hint">${esc((v.cliente&&v.cliente.nombre)||'')}${a.destino?' · '+esc(a.destino):''}</div>
+<label>Estado</label>${chipsHTML('e_s',ENV,st)}<div class="g2"><div><label>Empresa</label><select id="e_e">${EMPRESAS.map(x=>`<option value="${x}" ${x===(a.empresa||'')?'selected':''}>${x||'—'}</option>`).join('')}</select></div><div><label>Código de rastreo</label><input id="e_r" value="${esc(a.rastreo||'')}"></div></div></div><button class="btn" id="e_ok">Guardar</button>`);chipsBind(ov,'e_s',x=>{st=x;});ov.querySelector('#e_ok').onclick=async()=>{try{await updateDoc(doc(db,'ventasAdmin',id),{envioEstado:st,empresa:ov.querySelector('#e_e').value,rastreo:ov.querySelector('#e_r').value.trim()});ov.remove();toast('Envío actualizado');}catch(e){err(e);}};}function canjeDet(id){const c=S.canjes.find(x=>x.id===id);if(!c)return;const costo=costoDe(c.productoId),recibe=n(c.saldoUsado)+n(c.diferencia),res=recibe-costo;const cuentas=S.cfgA.cuentas&&S.cfgA.cuentas.length?S.cfgA.cuentas:['—'];const ov=sheet('Canje de '+c.staffNombre,`<div class="block"><div style="font-weight:700">${esc(c.productoNombre)}</div><div class="hint">Solicitado ${fechaHora(c.creado)}</div>
+${row('Precio del producto',S_(c.precio))}${row('Saldo usado',S_(c.saldoUsado))}${row('Bono ('+n(c.bono)+' %)',S_(n(c.precio)-n(c.diferencia)-n(c.saldoUsado)))}${row('Diferencia que paga el vendedor',S_(c.diferencia))}</div>
+<div class="block"><h3>¿Te conviene?</h3>${row('Recibes (saldo + diferencia)',S_(recibe))}${row('Costo del producto',S_(costo))}${row('<b>Resultado</b>',gHtml(res))}${res<0?'<div class="hint neg">Este canje te deja en pérdida.</div>':''}</div>
+${c.estado==='solicitado'?`${n(c.diferencia)>0?`<div class="block"><h3>Pago de la diferencia</h3><label>Método</label>${chipsHTML('k_mp',PAGOS,'Yape')}<label>Cuenta</label><select id="k_cu">${cuentas.map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>`:''}<button class="btn" id="k_ok">Aprobar canje</button><button class="btn danger mt" id="k_no">Rechazar</button>`:row('Estado',badge(CEST[c.estado]))}`);const q=s=>ov.querySelector(s);let met='Yape';if(q('#k_mp'))chipsBind(ov,'k_mp',x=>{met=x;});if(q('#k_ok'))q('#k_ok').onclick=async()=>{const p=getP(c.productoId);if(!p||p.estado==='vendido'||p.estado==='reservado')return toast('Ese producto ya no está disponible','warn');const u=S.usuarios.find(x=>x.id===c.staffUid);if(!u||n(u.saldo)+0.01<n(c.saldoUsado))return toast('El vendedor ya no tiene saldo suficiente','warn');if(!await confirmar('¿Aprobar canje?','Se descontarán '+S_(c.saldoUsado)+' del saldo de '+c.staffNombre+' y el producto pasará a Vendido.'))return;try{const b=writeBatch(db),ref=doc(collection(db,'ventas')),cuenta=q('#k_cu')?q('#k_cu').value:'';const pagos=[{fecha:hoy(),monto:n(c.saldoUsado),metodo:'Canje',cuenta:'Saldo de comisión'}];if(n(c.diferencia)>0)pagos.push({fecha:hoy(),monto:n(c.diferencia),metodo:met,cuenta});b.update(doc(db,'canjes',id),{estado:'aprobado',aprobadoPor:yo(),aprobadoEn:Date.now(),ventaId:ref.id});b.update(doc(db,'usuarios',c.staffUid),{saldo:increment(-n(c.saldoUsado))});b.update(doc(db,'productos',c.productoId),{estado:'vendido'});b.set(ref,{productoId:c.productoId,productoNombre:c.productoNombre,marca:p.marca,thumb:p.thumb||null,staffUid:c.staffUid,staffNombre:c.staffNombre,tipo:'canje',precio:n(c.precio),precioFinal:n(c.precio),cliente:{nombre:c.staffNombre+' (canje)',tel:''},destino:'',nota:'',estado:'aprobada',creado:Date.now(),aprobadoEn:Date.now(),comisionada:false});b.set(doc(db,'ventasAdmin',ref.id),{total:recibe,costo,envio:0,destino:'',metodo:n(c.diferencia)>0?met:'Canje',cuenta,pagoTipo:'Completo',pagos,compromiso:'',descripcion:'Canje de saldo (bono '+n(c.bono)+' %)',ganancia:res,comisionPct:0,comision:0,fechaVenta:hoy(),aprobadoPor:yo(),aprobadoEn:Date.now(),envioEstado:'Por enviar',empresa:'',rastreo:''});if(n(c.saldoUsado)+0.01>=n(u.saldo))(c.ventas||[]).forEach(vid=>{if(getV(vid))b.update(doc(db,'ventas',vid),{retiroId:id});});await b.commit();ov.remove();toast('Canje aprobado');}catch(e){err(e);}};if(q('#k_no'))q('#k_no').onclick=async()=>{if(!await confirmar('¿Rechazar este canje?','El producto vuelve a estar disponible y el saldo no se toca.'))return;try{const b=writeBatch(db);b.update(doc(db,'canjes',id),{estado:'rechazado',revisadoPor:yo()});const p=getP(c.productoId);if(p&&p.estado==='proceso')b.update(doc(db,'productos',p.id),{estado:'disponible'});await b.commit();ov.remove();toast('Canje rechazado');}catch(e){err(e);}};}const datosRespaldo=()=>JSON.stringify({v:1,app:'staff',fecha:new Date().toISOString(),productos:S.productos.map(({thumb,...p})=>p),costos:S.costos,ventas:S.ventas,ventasAdmin:S.vadm,usuarios:S.usuarios,retiros:S.retiros,canjes:S.canjes,gastos:S.gastos,configAdmin:S.cfgA,configPublica:S.cfgP});async function cargarRespaldos(){try{const snap=await getDocs(collection(db,'respaldos'));S.respaldos=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.creado-a.creado);}catch(e){err(e);S.respaldos=[];}render();}async function hacerCopia(){const json=datosRespaldo();if(json.length>950000)return toast('Hay demasiados datos para la nube. Usa "Copiar respaldo".','warn');try{const id=String(Date.now()),b=writeBatch(db);b.set(doc(db,'respaldosData',id),{data:json});b.set(doc(db,'respaldos',id),{creado:Date.now(),np:S.productos.length,nv:S.ventas.length,nu:S.usuarios.length,por:yo()});await b.commit();toast('Copia guardada');cargarRespaldos();}catch(e){err(e);}}async function restaurar(o){if(!o||o.v!==1||o.app!=='staff'||!Array.isArray(o.productos))return toast('El respaldo no es válido','warn');try{const ops=[],cols={productos:S.productos,ventas:S.ventas,usuarios:S.usuarios,retiros:S.retiros,canjes:S.canjes,gastos:S.gastos};for(const col in cols){const nuevos=o[col]||[],ids=new Set(nuevos.map(x=>x.id));cols[col].forEach(x=>{if(!ids.has(x.id))ops.push(['del',col,x.id]);});}Object.keys(S.costos).forEach(k=>{if(!(o.costos||{})[k])ops.push(['del','costos',k]);});Object.keys(S.vadm).forEach(k=>{if(!(o.ventasAdmin||{})[k])ops.push(['del','ventasAdmin',k]);});for(const p of o.productos){const cur=getP(p.id);let thumb=(cur&&cur.thumb)||null;if(!thumb){try{const d=await getDoc(doc(db,'media',p.id));const f=d.exists()&&(d.data().fotos||[])[0];if(f)thumb=await comprimirSrc(f,160,0.6);}catch(e){}}const{id,...rest}=p;ops.push(['set','productos',id,{...rest,thumb}]);}['ventas','usuarios','retiros','canjes','gastos'].forEach(col=>(o[col]||[]).forEach(x=>{const{id,...rest}=x;ops.push(['set',col,id,rest]);}));Object.entries(o.costos||{}).forEach(([k,v])=>ops.push(['set','costos',k,{costo:n(v)}]));Object.entries(o.ventasAdmin||{}).forEach(([k,v])=>ops.push(['set','ventasAdmin',k,v]));if(o.configAdmin)ops.push(['set','configAdmin','app',o.configAdmin]);if(o.configPublica)ops.push(['set','configPublica','app',o.configPublica]);for(let i=0;i<ops.length;i+=400){const b=writeBatch(db);ops.slice(i,i+400).forEach(([t,col,id,data])=>{if(t==='del')b.delete(doc(db,col,id));else b.set(doc(db,col,id),data);});await b.commit();}toast('Datos restaurados');}catch(e){err(e);}}function copiarTexto(){const json=datosRespaldo();const ov=sheet('Copiar respaldo',`<div class="block"><textarea id="t_x" readonly style="min-height:140px;font-family:monospace;font-size:12px"></textarea><div class="hint">Pégalo en WhatsApp, Notas o un correo para guardarlo.</div></div><button class="btn" id="t_ok">Copiar</button>`);const t=ov.querySelector('#t_x');t.value=json;ov.querySelector('#t_ok').onclick=async()=>{try{await navigator.clipboard.writeText(json);toast('Respaldo copiado');}catch(e){t.focus();t.select();try{document.execCommand('copy')?toast('Respaldo copiado'):toast('Mantén presionado el texto para copiarlo','warn');}catch(x){toast('Mantén presionado el texto para copiarlo','warn');}}};}function restTexto(){const ov=sheet('Restaurar desde texto',`<div class="block"><textarea id="t_x" style="min-height:140px;font-family:monospace;font-size:12px" placeholder="Pega aquí el texto del respaldo"></textarea></div><button class="btn" id="t_ok">Restaurar</button>`);ov.querySelector('#t_ok').onclick=async()=>{let o;try{o=JSON.parse(ov.querySelector('#t_x').value);}catch(e){return toast('El texto no es un respaldo válido','warn');}if(!await confirmar('¿Restaurar este respaldo?','Los datos actuales serán reemplazados por los del respaldo.'))return;ov.remove();await restaurar(o);};}function nuevoStaff(){const ov=sheet('Agregar vendedor',`<div class="block"><label>Nombre *</label><input id="s_n"><label>Teléfono</label><input id="s_t" type="tel"><label>Correo *</label><input id="s_e" type="email"><label>Contraseña temporal * (mínimo 6)</label><input id="s_p"><div class="hint">Pásale estos datos al vendedor. Luego puede cambiar su contraseña en Perfil.</div></div><button class="btn" id="s_ok">Crear cuenta</button>`);const q=s=>ov.querySelector(s);q('#s_ok').onclick=async()=>{const nom=q('#s_n').value.trim(),email=q('#s_e').value.trim().toLowerCase(),pass=q('#s_p').value;if(!nom||!email)return toast('Falta nombre o correo','warn');if(pass.length<6)return toast('La contraseña debe tener 6 o más caracteres','warn');if(ADMINS[email])return toast('Ese correo es de una administradora','warn');const btn=q('#s_ok');btn.disabled=true;btn.textContent='Creando…';let sec=null;try{sec=initializeApp(firebaseConfig,'sec'+Date.now());const sa=getAuth(sec),cred=await createUserWithEmailAndPassword(sa,email,pass);await setDoc(doc(db,'usuarios',cred.user.uid),{nombre:nom,tel:q('#s_t').value.trim(),email,activo:true,saldo:0,totalComision:0,creado:Date.now(),creadoPor:yo()});await signOut(sa);ov.remove();toast('Vendedor creado');}catch(e){btn.disabled=false;btn.textContent='Crear cuenta';toast(e.code==='auth/email-already-in-use'?'Ese correo ya tiene cuenta':e.code==='auth/invalid-email'?'Correo no válido':'Error: '+(e.message||e),'warn');}finally{if(sec)deleteApp(sec).catch(()=>{});}};}function staffDet(id){const u=S.usuarios.find(x=>x.id===id);if(!u)return;const vs=S.ventas.filter(v=>v.staffUid===id),apr=vs.filter(esVenta),rs=S.retiros.filter(r=>r.staffUid===id);const ov=sheet(u.nombre,`<div class="block">${row('Correo',esc(u.email))}${u.tel?row('Teléfono',esc(u.tel)):''}${row('Estado',badge(u.activo!==false?['Activo','b-ok']:['Desactivado','b-bad']))}${row('Ventas aprobadas',apr.length)}${row('Total vendido',S_(sum(apr,v=>v.precioFinal)))}${row('Saldo de comisión','<b>'+S_(u.saldo)+'</b>')}${row('Comisión total generada',S_(u.totalComision))}</div>
+<div class="block"><h3>Retiros</h3>${rs.map(r=>row(fechaHora(r.creado),S_(r.monto)+' '+badge(r.estado==='pagado'?['Pagado','b-ok']:['Solicitado','b-warn']))).join('')||'<div class="hint">Sin retiros.</div>'}</div>
+<button class="btn sec" id="u_pw">Enviar correo para nueva contraseña</button><button class="btn ${u.activo!==false?'danger':''} mt" id="u_ac">${u.activo!==false?'Desactivar vendedor':'Reactivar vendedor'}</button>`,true);const q=s=>ov.querySelector(s);q('[data-a="edit"]').onclick=()=>{ov.remove();const e2=sheet('Editar vendedor',`<div class="block"><label>Nombre</label><input id="e_n" value="${esc(u.nombre)}"><label>Teléfono</label><input id="e_t" value="${esc(u.tel||'')}"></div><button class="btn" id="e_ok">Guardar</button>`);e2.querySelector('#e_ok').onclick=async()=>{const nom=e2.querySelector('#e_n').value.trim();if(!nom)return toast('Falta el nombre','warn');try{await updateDoc(doc(db,'usuarios',id),{nombre:nom,tel:e2.querySelector('#e_t').value.trim()});e2.remove();toast('Guardado');}catch(e){err(e);}};};q('#u_pw').onclick=async()=>{if(!await confirmar('¿Enviar correo?','Le llegará a '+u.email+' un enlace para crear una nueva contraseña.'))return;try{await sendPasswordResetEmail(auth,u.email);toast('Correo enviado');}catch(e){err(e);}};q('#u_ac').onclick=async()=>{const act=u.activo!==false;if(!await confirmar(act?'¿Desactivar vendedor?':'¿Reactivar vendedor?',act?'Ya no podrá entrar a la app. Su historial se conserva.':'Podrá volver a entrar con su correo.'))return;try{await updateDoc(doc(db,'usuarios',id),{activo:!act});ov.remove();toast(act?'Vendedor desactivado':'Vendedor reactivado');}catch(e){err(e);}};}function formGasto(id){const g=id?S.gastos.find(x=>x.id===id):null;let tipo=g?(g.recurrente?'Mensual':'Una vez'):'Mensual';const cats=[...new Set([...CATS,...S.gastos.map(x=>x.categoria).filter(Boolean)])];const ov=sheet(g?'Editar gasto':'Nuevo gasto',`<div class="block"><label>Categoría</label><input id="x_c" list="x_dl" value="${esc(g?g.categoria:'')}" placeholder="Ej: Shopify"><datalist id="x_dl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+<label>Concepto (opcional)</label><input id="x_k" value="${esc(g?g.concepto:'')}"><label>Monto (S/) *</label><input id="x_m" type="number" inputmode="decimal" step="0.01" value="${g?n(g.monto):''}">
+<label>Tipo</label>${chipsHTML('x_t',['Mensual','Una vez'],tipo)}<div id="x_fw" style="display:${tipo==='Una vez'?'block':'none'}"><label>Fecha</label><input id="x_f" type="date" value="${esc(g&&g.fecha?g.fecha:hoy())}"></div></div>
+<button class="btn" id="x_ok">Guardar</button>${g?'<button class="btn danger mt" id="x_del">Eliminar gasto</button>':''}`);const q=s=>ov.querySelector(s);chipsBind(ov,'x_t',x=>{tipo=x;q('#x_fw').style.display=x==='Una vez'?'block':'none';});q('#x_ok').onclick=async()=>{const d={categoria:q('#x_c').value.trim()||'Otros',concepto:q('#x_k').value.trim(),monto:n(q('#x_m').value),recurrente:tipo==='Mensual',fecha:tipo==='Una vez'?(q('#x_f').value||hoy()):''};if(!d.monto)return toast('Falta el monto','warn');try{if(g)await updateDoc(doc(db,'gastos',id),d);else await addDoc(collection(db,'gastos'),{...d,activo:true,creado:Date.now(),creadoPor:yo()});ov.remove();toast('Gasto guardado');}catch(e){err(e);}};const del=q('#x_del');if(del)del.onclick=async()=>{if(!await confirmar('¿Eliminar este gasto?'))return;try{await deleteDoc(doc(db,'gastos',id));ov.remove();toast('Gasto eliminado');}catch(e){err(e);}};}function gastoDet(id){const g=S.gastos.find(x=>x.id===id);if(!g)return;const ov=sheet('Gasto',`<div class="block">${row('Categoría',esc(g.categoria))}${row('Concepto',esc(g.concepto||'—'))}${row('Monto','<b>'+S_(g.monto)+'</b>')}${row('Tipo',g.recurrente?'Mensual':'Una vez · '+fcorta(g.fecha))}${g.recurrente?row('Estado',g.activo!==false?'Activo':'Pausado'):''}</div>${g.recurrente?`<button class="btn sec" id="x_pa">${g.activo!==false?'Pausar':'Reanudar'}</button>`:''}`,true);ov.querySelector('[data-a="edit"]').onclick=()=>{ov.remove();formGasto(id);};const pa=ov.querySelector('#x_pa');if(pa)pa.onclick=async()=>{try{await updateDoc(doc(db,'gastos',id),{activo:g.activo===false});ov.remove();toast(g.activo===false?'Reanudado':'Pausado');}catch(e){err(e);}};}function sVentaForm(id,tipo){const p=getP(id);if(!p||p.estado!=='disponible')return toast('Ese producto ya no está disponible','warn');const esRes=tipo==='reserva';const ov=sheet(esRes?'Reservar producto':'Registrar venta',`<div class="block"><div style="font-weight:700">${esc(p.nombre)}</div><div class="hint">${esc(p.marca)} · Precio ${S_(p.precio)}</div></div>
+<div class="block"><label>Precio de venta (S/) *</label><input id="w_p" type="number" inputmode="decimal" step="0.01" value="${n(p.precio)}"><div class="hint">No puede ser menor a ${S_(p.precio)}.</div>${esTramos()?`<div class="row mt"><span>Tu comisión</span><b class="pos" id="w_cm">${S_(tramoDe(p.precio))}</b></div>`:''}
+${esRes?'<label>Adelanto recibido (S/)</label><input id="w_a" type="number" inputmode="decimal" step="0.01">':''}</div>
+<div class="block"><h3>Cliente</h3><label>Nombre *</label><input id="w_cn"><label>Teléfono</label><input id="w_ct" type="tel"><label>Destino</label><input id="w_d" placeholder="Ej: Lima, Provincia, Arequipa…"><label>Nota (opcional)</label><textarea id="w_n"></textarea></div>
+<button class="btn" id="w_ok">${esRes?'Enviar reserva':'Enviar venta'}</button><div class="hint" style="text-align:center">Quedará pendiente hasta que la administración la apruebe.</div>`);const q=s=>ov.querySelector(s);ov.addEventListener('input',()=>{const cm=q('#w_cm');if(cm)cm.textContent=S_(tramoDe(n(q('#w_p').value)));});q('#w_ok').onclick=async()=>{const precio=n(q('#w_p').value),cn=q('#w_cn').value.trim();if(precio<n(p.precio))return toast('El precio no puede ser menor a '+S_(p.precio),'warn');if(!cn)return toast('Falta el nombre del cliente','warn');const fresco=getP(id);if(!fresco||fresco.estado!=='disponible')return toast('Ese producto ya no está disponible','warn');if(!await confirmar('¿Estás seguro?',(esRes?'Se enviará la reserva':'Se enviará la venta')+' por '+S_(precio)+'.'))return;try{const b=writeBatch(db),ref=doc(collection(db,'ventas'));b.set(ref,{productoId:id,productoNombre:p.nombre,marca:p.marca,thumb:p.thumb||null,staffUid:auth.currentUser.uid,staffNombre:S.me.nombre,tipo,precio,adelanto:esRes?n(q('#w_a').value):0,cliente:{nombre:cn,tel:q('#w_ct').value.trim()},destino:q('#w_d').value.trim(),nota:q('#w_n').value.trim(),estado:'pendiente',creado:Date.now()});b.update(doc(db,'productos',id),{estado:'proceso'});await b.commit();ov.remove();toast('Enviada para aprobación');}catch(e){err(e);}};}function sReportar(id){const v=getV(id);const ov=sheet('Reportar problema',`<div class="block"><div style="font-weight:700">${esc(v.productoNombre)}</div><label>¿Qué no cuadra?</label><textarea id="k_t" placeholder="Ej: el precio fue S/ 280, no S/ 250"></textarea></div><button class="btn" id="k_ok">Enviar reporte</button>`);ov.querySelector('#k_ok').onclick=async()=>{const t=ov.querySelector('#k_t').value.trim();if(!t)return toast('Escribe el problema','warn');try{await updateDoc(doc(db,'ventas',id),{reporte:{texto:t,fecha:Date.now(),resuelto:false}});ov.remove();toast('Reporte enviado');}catch(e){err(e);}};}function sRetiro(){const saldo=n(S.me.saldo),incl=S.ventas.filter(v=>v.estado==='aprobada'&&v.comisionada&&!v.retiroId);const ov=sheet('Solicitar retiro',`<div class="block"><div class="big">${S_(saldo)}</div><div class="hint">Revisa que estas ventas sean correctas:</div></div><div class="block">${incl.map(v=>row(esc(v.productoNombre)+'<div class="hint">'+fechaHora(v.aprobadoEn||v.creado)+' · '+esc((v.cliente&&v.cliente.nombre)||'')+'</div>',S_(v.precioFinal))).join('')}</div>
+<label class="pick"><input type="checkbox" id="z_c"> Confirmo que estas ventas son correctas y estoy conforme.</label><button class="btn mt" id="z_ok">Solicitar retiro</button>`);ov.querySelector('#z_ok').onclick=async()=>{if(!ov.querySelector('#z_c').checked)return toast('Marca la casilla de confirmación','warn');if(!await confirmar('¿Solicitar retiro?','Se pedirá el pago de '+S_(saldo)+'.'))return;try{await addDoc(collection(db,'retiros'),{staffUid:auth.currentUser.uid,staffNombre:S.me.nombre,monto:saldo,ventas:incl.map(v=>v.id),estado:'solicitado',confirmado:true,creado:Date.now()});ov.remove();toast('Retiro solicitado');}catch(e){err(e);}};}function sCanje(){const saldo=n(S.me.saldo),bono=n(S.cfgP.bonoCanje),valor=saldo*(1+bono / 100);const disp=S.productos.filter(p=>p.estado==='disponible');const ov=sheet('Canjear por producto',`<div class="block">${row('Tu saldo',S_(saldo))}${bono?row('Bono por canje','+'+bono+' %'):''}${row('<b>Tu saldo vale en productos</b>','<b>'+S_(valor)+'</b>')}</div>
+<div class="hint" style="margin:0 0 8px">Elige el producto:</div>${disp.map(p=>`<div class="card" data-pid="${p.id}">${thumb(p)}<div class="cinfo"><div class="t">${esc(p.nombre)}</div><div class="s">${esc(p.marca)}</div><div class="nums"><span>Precio<b>${S_(p.precio)}</b></span><span>${valor>=n(p.precio)?'Te cuesta':'Pagas aparte'}<b>${valor>=n(p.precio)?'S/ 0.00':S_(n(p.precio)-valor)}</b></span></div></div></div>`).join('')||'<div class="empty">No hay productos disponibles.</div>'}`);ov.querySelector('.body').addEventListener('click',e=>{const card=e.target.closest('[data-pid]');if(!card)return;const p=getP(card.dataset.pid);if(!p)return;const P=n(p.precio),cubre=valor>=P,usado=cubre?Math.round(P / (1+bono / 100)*100) / 100:saldo,dif=cubre?0:Math.round((P-valor)*100) / 100;const incl=S.ventas.filter(v=>v.estado==='aprobada'&&v.comisionada&&!v.retiroId);ov.remove();const o2=sheet('Confirmar canje',`<div class="block"><div style="font-weight:700">${esc(p.nombre)}</div>${row('Precio',S_(P))}${row('Saldo que usas',S_(usado))}${bono?row('Bono ('+bono+' %)',S_(P-dif-usado)):''}${row('Diferencia a pagar','<b>'+S_(dif)+'</b>')}${row('Saldo que te queda',S_(saldo-usado))}</div>
+<div class="block"><h3>Ventas de tu saldo</h3>${incl.map(v=>row(esc(v.productoNombre)+'<div class="hint">'+fechaHora(v.aprobadoEn||v.creado)+'</div>',S_(v.precioFinal))).join('')||'<div class="hint">—</div>'}</div>
+<label class="pick"><input type="checkbox" id="z_c"> Confirmo que mis ventas son correctas y estoy conforme.</label><button class="btn mt" id="z_ok">Solicitar canje</button><div class="hint" style="text-align:center">Quedará pendiente hasta que la administración lo apruebe.</div>`);o2.querySelector('#z_ok').onclick=async()=>{if(!o2.querySelector('#z_c').checked)return toast('Marca la casilla de confirmación','warn');const fresco=getP(p.id);if(!fresco||fresco.estado!=='disponible')return toast('Ese producto ya no está disponible','warn');if(!await confirmar('¿Solicitar canje?','Usarás '+S_(usado)+' de tu saldo'+(dif?' y pagarás '+S_(dif):'')+'.'))return;try{const b=writeBatch(db),ref=doc(collection(db,'canjes'));b.set(ref,{staffUid:auth.currentUser.uid,staffNombre:S.me.nombre,productoId:p.id,productoNombre:p.nombre,thumb:p.thumb||null,precio:P,saldoUsado:usado,bono,valorSaldo:valor,diferencia:dif,ventas:incl.map(v=>v.id),estado:'solicitado',confirmado:true,creado:Date.now()});b.update(doc(db,'productos',p.id),{estado:'proceso'});await b.commit();o2.remove();toast('Canje solicitado');}catch(e2){err(e2);}};});}const ACT={tab:(id,v)=>{S.tab=v;S.view=null;S.fil='todos';render();},fil:(id,v)=>{S.fil=v;render();},view:(id,v)=>{S.view=v||null;S.edCom=null;if(v==='backup'){S.respaldos=null;cargarRespaldos();}render();window.scrollTo(0,0);},nuevoProd:()=>formProd(),prodDet:id=>verProducto(id,true),verProd:id=>verProducto(id,false),revisar:id=>aprobarForm(getV(id)),retiro:id=>retiroDet(id),reporte:id=>reporteResp(id),ventaDet:id=>ventaDet(id),nuevoStaff:()=>nuevoStaff(),staffDet:id=>staffDet(id),nuevoGasto:()=>formGasto(),gastoDet:id=>gastoDet(id),guardarCom:async()=>{const E=S.edCom||{modo:'tramos',tramos:tramosOrd()};const pctEl=$('#c_pct'),pct=pctEl?n(pctEl.value):n(S.cfgA.pct),min=n($('#c_min').value),mc=n($('#c_mc').value),bc=n($('#c_bc').value);if(pct<0||pct>100||bc<0||bc>100)return toast('Porcentaje no válido','warn');const ts=tramosOrd(E.tramos);if(E.modo==='tramos'){if(!ts.length)return toast('Agrega al menos un tramo','warn');if(ts.some(t=>t.min<0||t.monto<0))return toast('Revisa los montos de los tramos','warn');if(new Set(ts.map(t=>t.min)).size!==ts.length)return toast('Hay dos tramos con el mismo "Desde"','warn');}const resumen=E.modo==='tramos'?'Comisión fija: '+ts.map((t,i)=>rangoTxt(ts,i)+' → '+S_(t.monto)).join(' · '):'Comisión '+pct+' % de la ganancia';if(!await confirmar('¿Guardar cambios?',resumen+' · Retiro mínimo '+S_(min)+' · Canje mínimo '+S_(mc)+' · Bono canje '+bc+' %.'))return;try{await setDoc(doc(db,'configAdmin','app'),{pct},{merge:true});await setDoc(doc(db,'configPublica','app'),{minRetiro:min,minCanje:mc,bonoCanje:bc,modoCom:E.modo,tramos:ts},{merge:true});S.edCom=null;toast('Guardado');}catch(e){err(e);}},comModo:(id,v)=>{if(S.edCom){S.edCom.modo=v;render();}},addTramo:()=>{const t=S.edCom.tramos,u=t[t.length-1]||{min:0,monto:0};t.push({min:n(u.min)+100,monto:n(u.monto)+10});render();},delTramo:(id,v)=>{S.edCom.tramos.splice(+v,1);render();},navpad:(id,v)=>{try{localStorage.setItem(NAVKEY,v);}catch(e){}ajustarPantalla();render();toast('Barra ajustada');},addCuenta:async()=>{const c=$('#nuevaCuenta').value.trim();if(!c)return toast('Escribe el nombre de la cuenta','warn');try{await setDoc(doc(db,'configAdmin','app'),{cuentas:[...(S.cfgA.cuentas||[]),c]},{merge:true});toast('Cuenta agregada');}catch(e){err(e);}},delCuenta:async(id,v)=>{const cs=[...(S.cfgA.cuentas||[])];if(!await confirmar('¿Quitar la cuenta "'+cs[+v]+'"?'))return;cs.splice(+v,1);try{await setDoc(doc(db,'configAdmin','app'),{cuentas:cs},{merge:true});toast('Cuenta quitada');}catch(e){err(e);}},sVender:id=>sVentaForm(id,'venta'),sReservar:id=>sVentaForm(id,'reserva'),sReportar:id=>sReportar(id),sRetiro:()=>sRetiro(),sCanje:()=>sCanje(),canje:id=>canjeDet(id),hacerCopia:()=>hacerCopia(),copiarTexto:()=>copiarTexto(),restTexto:()=>restTexto(),restCopia:async id=>{if(!await confirmar('¿Restaurar esta copia?','Los datos actuales serán reemplazados por los de esta copia.'))return;try{const d=await getDoc(doc(db,'respaldosData',id));if(!d.exists())return toast('No se encontró la copia','warn');await restaurar(JSON.parse(d.data().data));}catch(e){err(e);}},borrarCopia:async id=>{if(!await confirmar('¿Eliminar esta copia?'))return;try{const b=writeBatch(db);b.delete(doc(db,'respaldos',id));b.delete(doc(db,'respaldosData',id));await b.commit();toast('Copia eliminada');cargarRespaldos();}catch(e){err(e);}},cambiarPass:async()=>{const a=$('#np1').value,b=$('#np2').value;if(a.length<6)return toast('Mínimo 6 caracteres','warn');if(a!==b)return toast('Las contraseñas no coinciden','warn');try{await updatePassword(auth.currentUser,a);toast('Contraseña cambiada');$('#np1').value='';$('#np2').value='';}catch(e){toast(e.code==='auth/requires-recent-login'?'Cierra sesión, vuelve a entrar e inténtalo de nuevo':'Error: '+(e.message||e),'warn');}},logout:async()=>{if(await confirmar('¿Cerrar sesión?'))signOut(auth);}};$('#view').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=ACT[el.dataset.act];if(f)Promise.resolve(f(el.dataset.id,el.dataset.v)).catch(()=>{});});$('#view').addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;render();}if(e.target.id==='simPct'){$('#simBox').innerHTML=simHTML(e.target.value);}if(e.target.dataset&&e.target.dataset.tr!==undefined&&S.edCom){const t=S.edCom.tramos[+e.target.dataset.tr];if(t)t[e.target.dataset.f]=n(e.target.value);}});let guardia=false,salir=0;const ponerGuardia=()=>{if(!guardia){history.pushState({g:1},'');guardia=true;}};ponerGuardia();document.addEventListener('click',ponerGuardia,true);window.addEventListener('popstate',()=>{guardia=false;if(!S.rol)return;const inicio=S.rol==='admin'?'panel':'catalogo';const ovs=document.querySelectorAll('.ov');if(ovs.length){const top=ovs[ovs.length-1],no=top.querySelector('[data-r="0"]');no?no.click():top.remove();}else if(S.view){S.view=null;render();window.scrollTo(0,0);}else if(S.tab!==inicio){S.tab=inicio;S.view=null;S.q='';S.fil='todos';render();window.scrollTo(0,0);}else{if(Date.now()-salir<2000){history.back();return;}salir=Date.now();toast('Presiona atrás otra vez para salir','warn');}ponerGuardia();});</script>
 </body>
 </html>
